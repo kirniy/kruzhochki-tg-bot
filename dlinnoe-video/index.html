@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Как сделать кружок из длинного видео (больше 60 секунд) в Telegram | VOXO</title>
+  <meta name="description" content="Что делать, если видео длиннее 1 минуты и не помещается в кружок Telegram. Как быстро вырезать нужный фрагмент или разбить длинный ролик." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#060A12" />
+  <link rel="canonical" href="https://kirniy.github.io/kruzhochki-tg-bot/dlinnoe-video/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Кружок из видео · VOXO" />
+  <meta property="og:url" content="https://kirniy.github.io/kruzhochki-tg-bot/dlinnoe-video/" />
+  <meta property="og:title" content="Как сделать кружок из длинного видео (больше 60 секунд) в Telegram" />
+  <meta property="og:description" content="Что делать, если видео длиннее 1 минуты и не помещается в кружок Telegram. Как быстро вырезать нужный фрагмент или разбить длинный ролик." />
+  <meta property="og:image" content="https://kirniy.github.io/kruzhochki-tg-bot/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Кружок из видео · VOXO",
+          "item": "https://kirniy.github.io/kruzhochki-tg-bot/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Как сделать кружок, если видео длиннее минуты",
+          "item": "https://kirniy.github.io/kruzhochki-tg-bot/dlinnoe-video/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Как сделать кружок, если видео длиннее минуты",
+      "description": "Что делать, если видео длиннее 1 минуты и не помещается в кружок Telegram. Как быстро вырезать нужный фрагмент или разбить длинный ролик.",
+      "totalTime": "PT10S",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Выберите видео в галерее Telegram",
+          "text": "Откройте чат с @kruzhochki_tg_bot и выберите длинное видео через скрепку."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Выделите нужный фрагмент до 60 секунд",
+          "text": "Прямо перед отправкой в Telegram сдвиньте ползунки обрезки сверху, чтобы оставить самые яркие 10–60 секунд — либо отправьте видео как есть."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Получите готовый кружок",
+          "text": "Бот мгновенно соберёт кружок без потери качества и чёрных полос по краям."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Сделайте серию кружков при необходимости",
+          "text": "Если нужно показать ролик целиком (например, 2–3 минуты), отправьте его по частям по 55 секунд — они аккуратно пойдут подряд в чате."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему нельзя сделать один кружок на 2 минуты?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Это жёсткое ограничение самого Telegram для формата video note: максимальная длина одного кружка — ровно 60 секунд."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли сначала уменьшать вес длинного видео?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. В отличие от старых ботов с лимитом 20 МБ, сюда можно присылать видео в полном качестве."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Обрезка портит качество видео?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет, качество остаётся чётким. Для максимальной резкости отправьте ролик как файл или через /hq."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="ambient-wash" aria-hidden="true"></div>
+
+  <header class="site-header is-scrolled">
+    <div class="bleed header-inner">
+      <a class="brand-wordmark" href="../" aria-label="Кружок из видео · VOXO">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Кружок из видео · VOXO</span>
+      </a>
+      <nav class="site-nav" aria-label="Навигация">
+        <a href="../#preview">Примерочная</a>
+        <a href="../#how-it-works">3 шага</a>
+        <a href="../#rings">Кольца</a>
+        <a href="../#guides">Все инструкции</a>
+      </nav>
+      <a class="nav-link-bot" href="https://t.me/kruzhochki_tg_bot?start=site_long" target="_blank" rel="noopener">
+        @kruzhochki_tg_bot
+      </a>
+    </div>
+  </header>
+
+  <main class="guide-page-main">
+    <section class="guide-article-hero">
+      <div class="bleed">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="../">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span>Как сделать кружок, если видео длиннее минуты</span>
+        </nav>
+        <h1>Как сделать кружок, если видео длиннее минуты</h1>
+        <p class="guide-article-lead">Сам Telegram ограничивает любой кружок ровно 60 секундами — длиннее видеосообщение технически не бывает. Но вам не нужно ставить отдельный видеоредактор, чтобы обрезать ролик: всё делается за пару секунд прямо в Telegram и боте.</p>
+        <a class="btn-primary" href="https://t.me/kruzhochki_tg_bot?start=site_long" target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21.2 4.6L2.9 11.7c-.8.3-.8 1.4 0 1.7l4.6 1.5 1.8 5.5c.2.7 1.1.8 1.6.3l2.6-2.5 4.9 3.6c.7.5 1.6.1 1.8-.7l2.9-15.4c.2-.9-.7-1.6-1.9-1.1zM9.6 14.3l8.1-5.1-6.5 6.4-.3 2.8-1.3-4.1z" fill="currentColor"/>
+          </svg>
+          <span>Открыть @kruzhochki_tg_bot</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="guide-article-body">
+      <div class="bleed">
+        <h2>Пошаговая инструкция</h2>
+        <ol class="guide-steps-ol">
+          <li>
+            <span class="guide-step-k">01</span>
+            <h3>Выберите видео в галерее Telegram</h3>
+            <p>Откройте чат с @kruzhochki_tg_bot и выберите длинное видео через скрепку.</p>
+          </li>
+          <li>
+            <span class="guide-step-k">02</span>
+            <h3>Выделите нужный фрагмент до 60 секунд</h3>
+            <p>Прямо перед отправкой в Telegram сдвиньте ползунки обрезки сверху, чтобы оставить самые яркие 10–60 секунд — либо отправьте видео как есть.</p>
+          </li>
+          <li>
+            <span class="guide-step-k">03</span>
+            <h3>Получите готовый кружок</h3>
+            <p>Бот мгновенно соберёт кружок без потери качества и чёрных полос по краям.</p>
+          </li>
+          <li>
+            <span class="guide-step-k">04</span>
+            <h3>Сделайте серию кружков при необходимости</h3>
+            <p>Если нужно показать ролик целиком (например, 2–3 минуты), отправьте его по частям по 55 секунд — они аккуратно пойдут подряд в чате.</p>
+          </li>
+        </ol>
+
+        <div class="guide-tips-box">
+          <h3>Полезно знать</h3>
+          <ul>
+            <li>Самые живые и досматриваемые кружки — от 8 до 25 секунд.</li>
+            <li>Не нужно заранее сжимать тяжёлое видео с телефона — бот принимает файлы в полном качестве.</li>
+            <li>Все 8 колец, включая «Прогресс» и «Шкалу» (60 делений), подстраиваются под точную длительность вашего кружка.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="bleed faq-layout">
+        <div class="faq-head">
+          <h2>Частые вопросы</h2>
+          <p class="section-desc">Короткие ответы по этой задаче. Попробовать кольца и 3D-персонажей онлайн можно на <a href="../#preview" style="color:var(--accent);font-weight:600;">главной странице</a>.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Почему нельзя сделать один кружок на 2 минуты?</summary>
+            <p>Это жёсткое ограничение самого Telegram для формата video note: максимальная длина одного кружка — ровно 60 секунд.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно ли сначала уменьшать вес длинного видео?</summary>
+            <p>Нет. В отличие от старых ботов с лимитом 20 МБ, сюда можно присылать видео в полном качестве.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Обрезка портит качество видео?</summary>
+            <p>Нет, качество остаётся чётким. Для максимальной резкости отправьте ролик как файл или через /hq.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guides-hub">
+      <div class="bleed">
+        <div class="section-head">
+          <h2>Другие инструкции</h2>
+        </div>
+        <div class="guides-grid">
+          <a class="guide-link-card" href="../iphone/">
+            <strong>Как сделать кружок из видео на iPhone</strong>
+            <span>Перейти к пошаговой инструкции</span>
+          </a>
+          <a class="guide-link-card" href="../android/">
+            <strong>Как сделать кружок из видео на Android</strong>
+            <span>Перейти к пошаговой инструкции</span>
+          </a>
+          <a class="guide-link-card" href="../kompyuter/">
+            <strong>Как сделать кружок с компьютера (ПК)</strong>
+            <span>Перейти к пошаговой инструкции</span>
+          </a>
+          <a class="guide-link-card" href="../s-muzykoj/">
+            <strong>Как сделать кружок с музыкой в Telegram</strong>
+            <span>Перейти к пошаговой инструкции</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="bleed closing-inner">
+        <h2>Сделайте кружок прямо сейчас</h2>
+        <p class="closing-sub">
+          Все 8 колец, эффекты и 27 говорящих 3D-персонажей бесплатны. Первый кружок всегда без подписок на каналы.
+        </p>
+        <a class="btn-primary btn-large" href="https://t.me/kruzhochki_tg_bot?start=site_long" target="_blank" rel="noopener">
+          Открыть @kruzhochki_tg_bot
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="bleed footer-inner">
+      <span class="footer-brand">Кружок из видео · VOXO</span>
+      <div class="footer-links">
+        <a href="../">На главную</a>
+        <a href="https://t.me/kruzhochki_tg_bot?start=site_long" target="_blank" rel="noopener">@kruzhochki_tg_bot</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-cta">
+    <a class="btn-primary btn-full" href="https://t.me/kruzhochki_tg_bot?start=site_long" target="_blank" rel="noopener">
+      Открыть @kruzhochki_tg_bot
+    </a>
+  </div>
+</body>
+</html>

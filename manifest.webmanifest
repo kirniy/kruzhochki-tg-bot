@@ -1,0 +1,16 @@
+{
+  "name": "Кружок из видео · VOXO",
+  "short_name": "VOXO Кружки",
+  "description": "Сделать кружок из видео, фото или голосового в Telegram бесплатно",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f9fc",
+  "theme_color": "#060a12",
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сделать кружок из видео в Telegram бесплатно | Кружок из видео · VOXO</title>
+  <meta name="description" content="Превратите любое видео из галереи, фото или голосовое в кружок для Telegram за 2–3 секунды. Полностью бесплатно, на iPhone, Android и компьютере. 8 колец, фишай и 27 3D-персонажей. Первый кружок всегда без подписок на каналы." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#060A12" />
+  <link rel="canonical" href="https://kirniy.github.io/kruzhochki-tg-bot/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Кружок из видео · VOXO" />
+  <meta property="og:url" content="https://kirniy.github.io/kruzhochki-tg-bot/" />
+  <meta property="og:title" content="Сделать кружок из видео в Telegram бесплатно | Кружок из видео · VOXO" />
+  <meta property="og:description" content="Готовое видео из галереи, фото или голосовое в кружок за 2–3 секунды. Все 8 колец, эффекты и 3D-персонажи бесплатны. Работает на iPhone, Android и компьютере." />
+  <meta property="og:image" content="https://kirniy.github.io/kruzhochki-tg-bot/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Сделать кружок из видео в Telegram бесплатно | VOXO" />
+  <meta name="twitter:description" content="Любое видео из галереи, фото или голосовое в кружок за 2–3 секунды. Бесплатно, на iPhone, Android и ПК." />
+  <meta name="twitter:image" content="https://kirniy.github.io/kruzhochki-tg-bot/assets/og-cover.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Кружок из видео · VOXO",
+        "alternateName": "@kruzhochki_tg_bot",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Telegram, iOS, Android, macOS, Windows, Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "RUB"
+        },
+        "url": "https://t.me/kruzhochki_tg_bot?start=site_main",
+        "description": "Бот превращает готовое видео из галереи, фото или голосовое в кружок для Telegram за 2–3 секунды. Все 8 колец, эффекты и 27 3D-персонажей бесплатны. Первый кружок всегда без подписок на каналы."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Это правда бесплатно? Нужно ли подписываться на каналы?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да, все 8 колец, эффекты, фильтры и 27 говорящих 3D-персонажей полностью бесплатны. Первый кружок всегда без подписок на каналы, а рассылок в личку бот не делает."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Нужно ли заранее сжимать или обрезать видео с телефона?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Присылайте видео как есть, в полном качестве — бот сам аккуратно вырежет центр или нужную часть кадра и уберёт чёрные полосы."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что делать, если видео длиннее 60 секунд?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Telegram ограничивает любой кружок одной минутой. Если ролик длиннее — обрежьте нужный фрагмент прямо при отправке в Telegram или выберите нужный отрезок в боте."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Работает ли бот на iPhone, Android и компьютере?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да, бот работает в любом Telegram: на iPhone, Android, macOS и Windows. Отдельное приложение устанавливать не нужно."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как убрать подпись «Переслано от бота» на кружке?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Зажмите готовый кружок, нажмите Переслать, выберите чат или канал, затем нажмите на плашку Переслать сообщение над полем ввода и включите Скрыть имя отправителя."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что происходит с моими видео? Это безопасно?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Видео обрабатывается автоматически и удаляется сразу после отправки готового кружка — никто его не просматривает и не хранит."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient-wash" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="bleed header-inner">
+      <a class="brand-wordmark" href="#top" aria-label="Кружок из видео · VOXO">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Кружок из видео · VOXO</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#preview">Примерочная</a>
+        <a href="#how-it-works">Как сделать</a>
+        <a href="#cinema-tour">Видеотур</a>
+        <a href="#voice-studio">3D из ГС</a>
+        <a href="#rings">Кольца</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="nav-link-bot" href="https://t.me/kruzhochki_tg_bot?start=site_main" target="_blank" rel="noopener">
+        @kruzhochki_tg_bot
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="bleed hero-head">
+        <h1 class="hero-title">Сделай кружок из любого видео</h1>
+        <p class="hero-sub">
+          Telegram даёт записывать кружки только с камеры, а бот превращает в кружок любое готовое видео из галереи, фото или голосовое за 2–3 секунды. Полностью бесплатно, на iPhone, Android и компьютере. Первый кружок всегда без подписок на каналы.
+        </p>
+        <div class="hero-action">
+          <a class="btn-primary" href="https://t.me/kruzhochki_tg_bot?start=site_main" target="_blank" rel="noopener">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21.2 4.6L2.9 11.7c-.8.3-.8 1.4 0 1.7l4.6 1.5 1.8 5.5c.2.7 1.1.8 1.6.3l2.6-2.5 4.9 3.6c.7.5 1.6.1 1.8-.7l2.9-15.4c.2-.9-.7-1.6-1.9-1.1zM9.6 14.3l8.1-5.1-6.5 6.4-.3 2.8-1.3-4.1z" fill="currentColor"/>
+            </svg>
+            <span>Открыть бота в Telegram</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="workbench" id="preview" aria-label="Интерактивная примерочная реальных колец бота">
+        <div class="workbench-stage" id="dropZone">
+          <div class="chat-chrome">
+            <div class="chat-bubble-in">Скинь кружок с вчерашней тусовки!</div>
+            <div class="circle-shell" id="circleShell">
+              <div class="circle-viewport" id="circleViewport" title="Потяните, чтобы сдвинуть кадр">
+                <video
+                  id="previewVideo"
+                  src="assets/sample-duo.mp4"
+                  poster="assets/sample-duo.jpg"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                ></video>
+                <img id="previewImage" alt="Загруженное фото внутри кружка" draggable="false" hidden />
+                <div class="fisheye-overlay" id="fisheyeOverlay" aria-hidden="true"></div>
+                <div class="outro-overlay" id="outroOverlay" aria-hidden="true">
+                  <span class="outro-boom-core"></span>
+                  <span class="outro-boom-wave"></span>
+                  <span class="outro-flash"></span>
+                </div>
+                <!-- Exact Canvas 2D port of bot/ringfx.py hairline rings inside the circle edge -->
+                <canvas class="ring-canvas" id="ringCanvas" width="320" height="320" aria-hidden="true"></canvas>
+              </div>
+
+              <span class="circle-timer" id="circleTimer">0:03</span>
+              <span class="circle-mute" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 6.2h2.4L8.6 3.5v9l-3.2-2.7H3V6.2z" fill="currentColor"/><path d="M11 5.8a3.2 3.2 0 010 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="ring-live-caption" id="ringCaption">Свет · тонкая линия и мягкий свет цветами видео</div>
+            <div class="wb-bot-kb" aria-hidden="true">
+              <span class="wb-bot-btn">↗ Как переслать</span>
+              <span class="wb-bot-btn">⚙ Оформление</span>
+            </div>
+            <div class="chat-hint" id="stageHint">Потяните видео внутри круга или перетащите сюда свой файл</div>
+          </div>
+        </div>
+
+        <div class="workbench-controls">
+          <div class="control-block">
+            <label class="control-label" for="fileInput">Реальные видео или ваш файл</label>
+            <label class="upload-trigger" for="fileInput">
+              <input type="file" id="fileInput" accept="video/*,image/*" hidden />
+              <span id="uploadLabel">Загрузить своё видео или фото с устройства</span>
+            </label>
+            <div class="segmented" role="radiogroup" aria-label="Живые видеопримеры">
+              <button type="button" class="seg-item is-active" data-sample="duo" role="radio" aria-checked="true">Вечеринка</button>
+              <button type="button" class="seg-item" data-sample="dance" role="radio" aria-checked="false">Танцпол</button>
+              <button type="button" class="seg-item" data-sample="crowd" role="radio" aria-checked="false">Компания</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="slider-row">
+              <span class="control-label">Живое кольцо (все 8 стилей из бота)</span>
+              <span class="slider-val" id="ringTierHint">Все 8 бесплатны</span>
+            </div>
+            <div class="ring-grid" role="radiogroup" aria-label="Стиль кольца">
+              <button type="button" class="seg-item is-active" data-ring="ambilight" role="radio" aria-checked="true">Свет</button>
+              <button type="button" class="seg-item" data-ring="hairline" role="radio" aria-checked="false">Линия</button>
+              <button type="button" class="seg-item" data-ring="progress" role="radio" aria-checked="false">Прогресс</button>
+              <button type="button" class="seg-item" data-ring="lens" role="radio" aria-checked="false">Линза</button>
+              <button type="button" class="seg-item" data-ring="chrome" role="radio" aria-checked="false">Хром</button>
+              <button type="button" class="seg-item" data-ring="ticks" role="radio" aria-checked="false">Шкала</button>
+              <button type="button" class="seg-item" data-ring="comet" role="radio" aria-checked="false">Комета</button>
+              <button type="button" class="seg-item" data-ring="double" role="radio" aria-checked="false">Двойная</button>
+            </div>
+          </div>
+
+          <div class="control-row-split">
+            <div class="control-block">
+              <span class="control-label">Цвет линии</span>
+              <div class="swatch-row" role="radiogroup" aria-label="Цвет кольца">
+                <button type="button" class="swatch is-active" data-color="white" title="Белый" style="--sw:#fafafa" role="radio" aria-checked="true"></button>
+                <button type="button" class="swatch" data-color="silver" title="Серебро" style="--sw:#c4c8ce" role="radio" aria-checked="false"></button>
+                <button type="button" class="swatch" data-color="champagne" title="Шампань" style="--sw:#e4d0a6" role="radio" aria-checked="false"></button>
+                <button type="button" class="swatch" data-color="telegram" title="Синий" style="--sw:#2aabee" role="radio" aria-checked="false"></button>
+                <button type="button" class="swatch" data-color="red" title="Красный" style="--sw:#ec2626" role="radio" aria-checked="false"></button>
+                <button type="button" class="swatch" data-color="black" title="Чёрный" style="--sw:#121214" role="radio" aria-checked="false"></button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Эффекты на видео</span>
+              <div class="segmented" role="radiogroup" aria-label="Эффект">
+                <button type="button" class="seg-item is-active" data-fx="normal" role="radio" aria-checked="true">Обычный</button>
+                <button type="button" class="seg-item" data-fx="fisheye" role="radio" aria-checked="false">Фишай</button>
+                <button type="button" class="seg-item" data-fx="boom" role="radio" aria-checked="false">Взрыв</button>
+                <button type="button" class="seg-item" data-fx="flash" role="radio" aria-checked="false">Вспышка</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="slider-row">
+              <label class="control-label" for="zoomRange">Приближение кадра</label>
+              <span class="slider-val" id="zoomValue">106%</span>
+            </div>
+            <input class="range-input" type="range" id="zoomRange" min="100" max="190" value="106" />
+          </div>
+
+          <div class="control-footer">
+            <p class="control-note">
+              Все 8 колец, эффекты и 3D-персонажи бесплатны. Первый кружок всегда без подписок на каналы, рассылок в личку нет.
+            </p>
+            <a class="btn-primary btn-full" href="https://t.me/kruzhochki_tg_bot?start=site_studio" target="_blank" rel="noopener">
+              Собрать кружок в @kruzhochki_tg_bot
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="how-it-works">
+      <div class="bleed">
+        <div class="section-head">
+          <h2>Как сделать кружок за 3 шага</h2>
+          <p class="section-desc">
+            Отдельное приложение ставить не нужно. Бот работает прямо внутри Telegram на iPhone, Android и компьютере.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Откройте бота в Telegram</h3>
+            <p>Нажмите «Открыть бота» и «Запустить». Регистрация не нужна, первый кружок всегда без подписок на каналы.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Пришлите видео, фото или голосовое</h3>
+            <p>Загрузите ролик прямо из галереи в полном качестве — сжимать или обрезать его в квадрат заранее не нужно.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Получите кружок за 2–3 секунды</h3>
+            <p>Бот сразу пришлёт готовый кружок. Можно переслать его в любой чат или поменять стиль кнопкой «Оформление».</p>
+          </div>
+        </div>
+
+        <div class="trust-strip" aria-label="Главные гарантии">
+          <div class="trust-item">
+            <strong>Полностью бесплатно</strong>
+            <span>Все 8 колец, эффекты и 27 3D-персонажей открыты</span>
+          </div>
+          <div class="trust-item">
+            <strong>iPhone, Android и ПК</strong>
+            <span>Одинаково удобно с телефона и в Telegram Desktop</span>
+          </div>
+          <div class="trust-item">
+            <strong>Приватно</strong>
+            <span>Видео удаляются сразу после отправки кружка</span>
+          </div>
+          <div class="trust-item">
+            <strong>Без спама</strong>
+            <span>Бот не присылает рекламные рассылки в личку</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cinema-section" id="cinema-tour">
+      <div class="bleed cinema-grid">
+        <div class="cinema-copy">
+          <h2>Посмотрите бота в действии за 34 секунды</h2>
+          <p class="section-desc cinema-desc">
+            Реальный интерфейс @kruzhochki_tg_bot внутри iPhone: от отправки видео до 8 колец, 3D-персонажей из голосовых и чистой пересылки без подписи бота.
+          </p>
+
+          <div class="cinema-chapters" role="tablist" aria-label="Главы видеотура">
+            <button type="button" class="chapter-btn is-active" data-seek="0">
+              <span class="chapter-time">0:00</span>
+              <span class="chapter-label">Видео в полном качестве → кружок за секунду</span>
+            </button>
+            <button type="button" class="chapter-btn" data-seek="8.6">
+              <span class="chapter-time">0:09</span>
+              <span class="chapter-label">8 тонких колец: Свет, Хром, Шкала, Комета</span>
+            </button>
+            <button type="button" class="chapter-btn" data-seek="14.2">
+              <span class="chapter-time">0:14</span>
+              <span class="chapter-label">Голосовое → говорящий 3D-персонаж</span>
+            </button>
+            <button type="button" class="chapter-btn" data-seek="18.8">
+              <span class="chapter-time">0:19</span>
+              <span class="chapter-label">Меню «Оформление»: фишай, кадр, эффекты</span>
+            </button>
+            <button type="button" class="chapter-btn" data-seek="24.3">
+              <span class="chapter-time">0:24</span>
+              <span class="chapter-label">Скрыть «Переслано от бота» и высокое качество</span>
+            </button>
+          </div>
+
+          <div class="cinema-actions">
+            <button type="button" class="btn-ghost-dark" id="cinemaSoundBtn" aria-pressed="false">
+              Включить озвучку
+            </button>
+            <a class="btn-primary" href="https://t.me/kruzhochki_tg_bot?start=site_tour" target="_blank" rel="noopener">
+              Открыть @kruzhochki_tg_bot
+            </a>
+          </div>
+        </div>
+
+        <div class="cinema-player-wrap">
+          <video
+            id="cinemaVideo"
+            class="cinema-video"
+            src="assets/cinema3d-preview.mp4"
+            poster="assets/cinema3d-poster.jpg"
+            muted
+            loop
+            playsinline
+            preload="none"
+          ></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section voice-section" id="voice-studio">
+      <div class="bleed voice-grid">
+        <div class="voice-stage">
+          <div class="voice-bubble-demo">
+            <button type="button" class="voice-play-btn" id="animojiTalkBtn" aria-pressed="true" title="Пауза / говорить">❚❚</button>
+            <div class="voice-wave-bars" id="voiceWaveBars" aria-hidden="true"></div>
+            <span class="voice-dur">0:08</span>
+          </div>
+          <div class="animoji-portal">
+            <canvas id="animojiCanvas" width="320" height="320" aria-label="Живой 3D-персонаж из бота VOXO"></canvas>
+          </div>
+          <div class="voice-live-note" id="animojiCaption">Лиса · 3D-персонаж с анимацией губ под речь</div>
+        </div>
+
+        <div class="voice-copy">
+          <h2>Голосовое в говорящего 3D-персонажа</h2>
+          <p class="section-desc">
+            Не хотите светить лицо в утреннем чате? Скиньте обычное голосовое в бот, и VOXO превратит его в живого 3D-персонажа с липсинком и морганием или в минималистичную звуковую волну.
+          </p>
+
+          <div class="voice-picker" role="radiogroup" aria-label="Выбор 3D-персонажа">
+            <button type="button" class="seg-item is-active" data-char="fox" role="radio" aria-checked="true">Лиса</button>
+            <button type="button" class="seg-item" data-char="cat" role="radio" aria-checked="false">Кот</button>
+          </div>
+
+          <div class="voice-modes-list">
+            <span>Круглая волна</span>
+            <span>Эквалайзер</span>
+            <span>Сфера</span>
+            <span>Линия звука</span>
+            <span>27 3D-персонажей</span>
+          </div>
+
+          <a class="btn-primary" href="https://t.me/kruzhochki_tg_bot?start=site_photo" target="_blank" rel="noopener">
+            Попробовать на своём голосовом
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section simulator-section" id="simulator">
+      <div class="bleed">
+        <div class="section-head">
+          <h2>Отправьте видео в обычный бот и в VOXO</h2>
+          <p class="section-desc">
+            Переключайте боты слева и кликайте по кнопкам в чате. Вот с чем на самом деле сталкиваются люди в популярных ботах из поиска Telegram.
+          </p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-picker" role="radiogroup" aria-label="Выбор бота для теста">
+            <button type="button" class="sim-option is-active" data-bot="top" role="radio" aria-checked="true">
+              <span class="sim-opt-title">Популярный бот из поиска</span>
+              <span class="sim-opt-meta">стена из 5 обязательных подписок до старта</span>
+            </button>
+            <button type="button" class="sim-option" data-bot="casino" role="radio" aria-checked="false">
+              <span class="sim-opt-title">Бот со спонсорами</span>
+              <span class="sim-opt-meta">просит подписаться на рекламный канал</span>
+            </button>
+            <button type="button" class="sim-option" data-bot="queue" role="radio" aria-checked="false">
+              <span class="sim-opt-title">Бот с очередью</span>
+              <span class="sim-opt-meta">зависает на 0% и просит оплату за ускорение</span>
+            </button>
+            <button type="button" class="sim-option sim-option-voxo" data-bot="voxo" role="radio" aria-checked="false">
+              <span class="sim-opt-title">Кружок из видео · VOXO</span>
+              <span class="sim-opt-meta">@kruzhochki_tg_bot · первый кружок без подписок, за 2–3 секунды</span>
+            </button>
+          </div>
+
+          <div class="sim-phone" id="simPhone">
+            <div class="sim-topbar">
+              <div class="sim-avatar" id="simAvatar">Б</div>
+              <div class="sim-bot-info">
+                <div class="sim-bot-name" id="simBotName">Обычный бот из поиска</div>
+                <div class="sim-bot-handle" id="simBotHandle">типичный бот для кружков</div>
+              </div>
+              <span class="sim-verdict" id="simVerdict">5 подписок до старта</span>
+            </div>
+
+            <div class="sim-chat" id="simChat">
+              <div class="sim-user-msg">
+                <span class="sim-file-name">party_4k.mov</span>
+                <span class="sim-file-size">48 МБ · 0:14</span>
+              </div>
+
+              <div class="sim-response" id="simResponse"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section showcase" id="rings">
+      <div class="bleed">
+        <div class="section-head">
+          <h2>Аккуратные кольца по краю кружка</h2>
+          <p class="section-desc">
+            Кольцо встраивается прямо в видео — никаких грубых рамок поверх картинки. Все 8 стилей бесплатны. Ниже три реальных примера из бота.
+          </p>
+        </div>
+
+        <div class="showcase-strip">
+          <article class="showcase-col">
+            <div class="demo-portal" data-demo-ring="ambilight">
+              <video src="assets/sample-duo.mp4" poster="assets/sample-duo.jpg" muted loop playsinline preload="none"></video>
+              <canvas class="demo-ring-canvas" width="268" height="268" aria-hidden="true"></canvas>
+            </div>
+            <h3>Свет (Ambilight)</h3>
+            <p>
+              Стоит по умолчанию бесплатно: тонкая линия и мягкое внутреннее свечение подстраиваются под цвета краёв каждого кадра видео.
+            </p>
+          </article>
+
+          <article class="showcase-col">
+            <div class="demo-portal" data-demo-ring="chrome">
+              <video src="assets/sample-dance.mp4" poster="assets/sample-dance.jpg" muted loop playsinline preload="none"></video>
+              <canvas class="demo-ring-canvas" width="268" height="268" aria-hidden="true"></canvas>
+            </div>
+            <h3>Хром и Линза</h3>
+            <p>
+              Металлический ободок с бегущими студийными бликами или эффект стеклянной линзы с глубиной по краю. Работают плавно в такт ролику.
+            </p>
+          </article>
+
+          <article class="showcase-col">
+            <div class="demo-portal" data-demo-ring="ticks">
+              <video src="assets/sample-crowd.mp4" poster="assets/sample-crowd.jpg" muted loop playsinline preload="none"></video>
+              <canvas class="demo-ring-canvas" width="268" height="268" aria-hidden="true"></canvas>
+            </div>
+            <h3>Шкала и Комета</h3>
+            <p>
+              60 тонких часовых делений, которые подсвечиваются по ходу воспроизведения, или тонкий след кометы, бегущий по окружности.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section formats-section" id="formats">
+      <div class="bleed">
+        <div class="section-head">
+          <h2>Принимает не только обычные видео</h2>
+          <p class="section-desc">
+            Всё управление собрано в одном сообщении «Оформление» под кружком, а настройки сохраняются для следующих отправок.
+          </p>
+        </div>
+
+        <div class="formats-grid">
+          <div class="format-cell">
+            <h3>Видео из галереи в полном качестве</h3>
+            <p>Не нужно заранее уменьшать вес файла или обрезать ролик из-за лимита в 20 МБ, как в старых ботах. Присылайте видео как есть — чёрные полосы уберутся сами, а кадр можно сдвинуть.</p>
+          </div>
+          <div class="format-cell">
+            <h3>Фото и альбомы в слайдшоу</h3>
+            <p>Одно фото превращается в живой кружок с плавным приближением, а несколько фото альбомом собираются в одно плавное слайдшоу.</p>
+          </div>
+          <div class="format-cell">
+            <h3>Голосовые и 27 3D-персонажей</h3>
+            <p>Отправьте голосовое и выберите говорящего 3D-персонажа с анимацией губ (Лиса, Кот и ещё 25 героев) или аккуратную звуковую волну.</p>
+          </div>
+          <div class="format-cell">
+            <h3>Без потери качества (как файл)</h3>
+            <p>Отправьте видео файлом или через команду /hq: Telegram не пережмёт картинку, а цвета на видео с iPhone останутся естественными, без засветки.</p>
+          </div>
+          <div class="format-cell">
+            <h3>Фишай, фильтры, логотип и текст</h3>
+            <p>Эффект рыбьего глаза (3 степени), 5 фильтров, подпись красивым шрифтом и ваш собственный логотип или водяной знак на кружке.</p>
+          </div>
+          <div class="format-cell">
+            <h3>Музыка и эффекты на финал</h3>
+            <p>Можно добавить Взрыв, Скример или Вспышку со звуком в последнюю секунду, а также подставить свою музыку из mp3 или голосового.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guide" id="hide-sender">
+      <div class="bleed guide-layout">
+        <div class="guide-copy">
+          <h2>Как убрать «Переслано от бота»</h2>
+          <p class="section-desc">
+            Telegram сам умеет скрывать источник при пересылке. Кнопки под кружком исчезают сами, и видео выглядит как снятое с камеры прямо сейчас.
+          </p>
+          <ol class="steps-list">
+            <li>Зажмите готовый кружок и нажмите <strong>Переслать</strong>.</li>
+            <li>Выберите чат или свой Telegram-канал.</li>
+            <li>Нажмите на плашку <strong>Переслать сообщение</strong> над полем ввода.</li>
+            <li>Включите <strong>Скрыть имя отправителя</strong> и отправьте кружок.</li>
+          </ol>
+        </div>
+
+        <div class="guide-demo" aria-label="Интерактивный пример скрытия имени отправителя">
+          <div class="tg-sheet">
+            <div class="tg-msg-preview">
+              <div class="tg-forward-label" id="forwardLabel">Переслано от Кружок из видео · VOXO</div>
+              <div class="tg-mini-circle">
+                <video src="assets/sample-duo.mp4" poster="assets/sample-duo.jpg" muted loop playsinline preload="none"></video>
+              </div>
+              <div class="tg-mini-kb" id="forwardBotKb">
+                <span>↗ Как переслать</span>
+                <span>⚙ Оформление</span>
+              </div>
+              <div class="tg-msg-meta" id="forwardStatus">Сейчас видно имя бота и кнопки</div>
+            </div>
+
+            <label class="tg-switch-row" for="hideSenderToggle">
+              <span>Скрыть имя отправителя</span>
+              <input type="checkbox" id="hideSenderToggle" class="tg-switch-input" />
+              <span class="tg-switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="bleed faq-layout">
+        <div class="faq-head">
+          <h2>Частые вопросы</h2>
+          <p class="section-desc">
+            Коротко про бесплатный доступ, длину видео, работу с телефона и компьютера и безопасность файлов.
+          </p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Это правда бесплатно? Нужно ли подписываться на каналы?</summary>
+            <p>
+              Да, все 8 колец, эффекты, фильтры и 27 говорящих 3D-персонажей полностью бесплатны. Первый кружок всегда без подписок на каналы, а рекламных рассылок в личку бот не делает.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно ли заранее сжимать или обрезать видео с телефона?</summary>
+            <p>
+              Нет. В отличие от старых ботов с лимитом 20 МБ, сюда можно скидывать видео как есть в полном качестве — бот сам аккуратно вырежет центр (или выбранную часть кадра) и уберёт чёрные полосы.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Что делать, если видео длиннее 60 секунд?</summary>
+            <p>
+              Telegram ограничивает любой кружок одной минутой. Если ролик длиннее, просто обрежьте нужный фрагмент прямо при отправке в Telegram — или выберите нужную секунду старта в боте.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Работает ли бот на iPhone, Android и компьютере?</summary>
+            <p>
+              Да, в любом Telegram: на iPhone, Android, macOS и Windows. Отдельное приложение ставить не нужно — перетащите файл в чат с @kruzhochki_tg_bot на ПК и перешлите готовый кружок со скрытым именем отправителя.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли сделать кружок из фото, голосового или с музыкой?</summary>
+            <p>
+              Да. Одно фото превращается в кружок с плавным приближением, альбом фото — в слайдшоу, голосовое — в говорящего 3D-персонажа или звуковую волну, а к любому кружку можно подставить свою музыку из mp3 или голосового.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Что происходит с моими видео? Это безопасно?</summary>
+            <p>
+              Видео обрабатывается автоматически и удаляется сразу после отправки готового кружка — никто его не просматривает и не хранит.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guides-hub" id="guides">
+      <div class="bleed">
+        <div class="section-head">
+          <h2>Пошаговые инструкции для любой задачи</h2>
+          <p class="section-desc">
+            Подробные короткие гайды для телефона, компьютера, длинных видео, музыки и чистой пересылки без подписи бота.
+          </p>
+        </div>
+
+        <div class="guides-grid">
+          <a class="guide-link-card" href="iphone/">
+            <strong>Кружок из видео на iPhone</strong>
+            <span>Как загрузить ролик из «Фото» без сжатия и засветки цветов</span>
+          </a>
+          <a class="guide-link-card" href="android/">
+            <strong>Кружок из видео на Android</strong>
+            <span>Как сделать кружок из галереи без лишних приложений</span>
+          </a>
+          <a class="guide-link-card" href="kompyuter/">
+            <strong>Кружок с компьютера (ПК)</strong>
+            <span>Как отправить кружок в Telegram Desktop на Windows и macOS</span>
+          </a>
+          <a class="guide-link-card" href="dlinnoe-video/">
+            <strong>Если видео длиннее 60 секунд</strong>
+            <span>Как обойти лимит минуты и красиво обрезать нужный фрагмент</span>
+          </a>
+          <a class="guide-link-card" href="s-muzykoj/">
+            <strong>Кружок с музыкой или песней</strong>
+            <span>Как сохранить звук видео или наложить свой трек из mp3 / ГС</span>
+          </a>
+          <a class="guide-link-card" href="bez-podpisi/">
+            <strong>Убрать «Переслано от бота»</strong>
+            <span>Как переслать кружок в чат или канал, чтобы выглядел как с камеры</span>
+          </a>
+          <a class="guide-link-card" href="foto-i-golosovoe/">
+            <strong>Фото и голосовое в кружок</strong>
+            <span>Живой кружок из фото, слайдшоу и 27 говорящих 3D-персонажей</span>
+          </a>
+          <a class="guide-link-card" href="max/">
+            <strong>Кружки в мессенджере MAX</strong>
+            <span>Как подготовить круглое видео для MAX и Telegram за 2–3 секунды</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="bleed closing-inner">
+        <h2>Попробуйте на своём видео прямо сейчас</h2>
+        <p class="closing-sub">
+          Откройте Кружок из видео · VOXO в Telegram. Все 8 колец, эффекты и 3D-персонажи бесплатны, первый кружок всегда без подписок на каналы.
+        </p>
+        <a class="btn-primary btn-large" href="https://t.me/kruzhochki_tg_bot?start=site_cta" target="_blank" rel="noopener">
+          Открыть @kruzhochki_tg_bot
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="bleed footer-inner">
+      <span class="footer-brand">Кружок из видео · VOXO</span>
+      <div class="footer-links">
+        <a href="https://t.me/kruzhochki_tg_bot?start=site_footer" target="_blank" rel="noopener">Бот кружков</a>
+        <a href="https://t.me/setka_emoji_bot?start=site_footer" target="_blank" rel="noopener">Сетка · эмодзи для постов</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-cta" id="mobileStickyCta">
+    <a class="btn-primary btn-full" href="https://t.me/kruzhochki_tg_bot?start=site_sticky" target="_blank" rel="noopener">
+      Открыть @kruzhochki_tg_bot в Telegram
+    </a>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
