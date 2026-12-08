@@ -434,6 +434,34 @@
   // Visibility gates: canvases off screen are not redrawn, and nothing runs in a hidden tab.
   const onScreen = new WeakMap();
   const isOnScreen = (el) => !el || onScreen.get(el) !== false;
+  demoPortals.forEach((d) => d.canvas && onScreen.set(d.canvas, false));
+
+  // Reading pixels back from a playing <video> is the costliest thing on the page.
+  // Until the visitor first touches the page (or 7 s pass) Ambilight samples the poster instead.
+  let engaged = false;
+  const posterCache = new Map();
+  const posterFor = (video) => {
+    const src = video && video.getAttribute("poster");
+    if (!src) return null;
+    if (!posterCache.has(src)) {
+      const im = new Image();
+      im.decoding = "async";
+      im.src = src;
+      posterCache.set(src, im);
+    }
+    return posterCache.get(src);
+  };
+  const ambiSource = (video) => (engaged ? video : posterFor(video) || video);
+  const engage = () => {
+    engaged = true;
+    ["pointerdown", "touchstart", "keydown", "scroll", "pointermove"].forEach((evt) =>
+      window.removeEventListener(evt, engage)
+    );
+  };
+  ["pointerdown", "touchstart", "keydown", "scroll", "pointermove"].forEach((evt) =>
+    window.addEventListener(evt, engage, { passive: true })
+  );
+  window.addEventListener("load", () => setTimeout(engage, 7000), { once: true });
   if ("IntersectionObserver" in window) {
     const visObs = new IntersectionObserver(
       (entries) => entries.forEach((entry) => onScreen.set(entry.target, entry.isIntersecting)),
@@ -469,13 +497,13 @@
     const shouldSampleAmbi = now - lastAmbiSample > 90;
     if (shouldSampleAmbi) {
       lastAmbiSample = now;
-      const srcEl = previewVideo.hidden ? previewImage : previewVideo;
+      const srcEl = previewVideo.hidden ? previewImage : ambiSource(previewVideo);
       if (activeRing === "ambilight" && mainVisible) {
         mainAmbiBins = sampleBorderColors(srcEl, mainAmbiBins);
       }
       demoPortals.forEach((d) => {
         if (d.style === "ambilight" && d.video && isOnScreen(d.canvas)) {
-          d.ambiBins = sampleBorderColors(d.video, d.ambiBins);
+          d.ambiBins = sampleBorderColors(ambiSource(d.video), d.ambiBins);
         }
       });
     }

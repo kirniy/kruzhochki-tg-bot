@@ -47,26 +47,33 @@
     ".guide-demo",
     ".closing-inner",
   ];
-  const fold = window.innerHeight;
-  const targets = [];
-  document.querySelectorAll(groups.join(",")).forEach((el) => {
-    if (el.getBoundingClientRect().top < fold) return;
-    const idx = Array.prototype.indexOf.call(el.parentElement.children, el);
-    el.style.setProperty("--i", String(Math.min(idx, 5)));
-    el.setAttribute("data-reveal", "");
-    targets.push(el);
-  });
-  if (!targets.length) return;
+  // Arm from the observer's first report instead of measuring: no forced layout on load.
   root.classList.add("js-reveal");
+  const armed = new WeakSet();
+  const known = new WeakSet();
   const revealObs = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in");
-        revealObs.unobserve(entry.target);
+        const el = entry.target;
+        if (!known.has(el)) {
+          known.add(el);
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            revealObs.unobserve(el);
+            return;
+          }
+          const idx = Array.prototype.indexOf.call(el.parentElement.children, el);
+          el.style.setProperty("--i", String(Math.min(idx, 5)));
+          el.setAttribute("data-reveal", "");
+          armed.add(el);
+          return;
+        }
+        if (entry.isIntersecting && armed.has(el)) {
+          el.classList.add("is-in");
+          revealObs.unobserve(el);
+        }
       });
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    { rootMargin: "0px 0px -6% 0px", threshold: 0.01 }
   );
-  targets.forEach((el) => revealObs.observe(el));
+  document.querySelectorAll(groups.join(",")).forEach((el) => revealObs.observe(el));
 })();
