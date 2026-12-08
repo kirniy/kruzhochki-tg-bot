@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kirniy.github.io/kruzhochki-tg-bot/sitemap.xml
+Sitemap: https://kruzhki.kirniy.dev/sitemap.xml
