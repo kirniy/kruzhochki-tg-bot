@@ -2604,8 +2604,11 @@ h3 {
   color: var(--ink);
 }
 
-.guide-answer-label {
-  display: block;
+.guide-answer p {
+  margin: 0;
+}
+
+.guide-answer .guide-answer-label {
   margin-bottom: 4px;
   font-size: var(--text-sm);
   font-weight: 700;

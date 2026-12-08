@@ -23,6 +23,7 @@ BOT_URL = "https://t.me/kruzhochki_tg_bot"
 BRAND = "Кружок из видео · VOXO"
 UPDATED = "2026-12-08"
 UPDATED_HUMAN = "8 декабря 2026"
+NEW_TODAY = {"tiktok-reels", "s-logotipom", "live-photo"}
 OG_IMAGE = SITE + "assets/og-cover.jpg"
 OG_ALT = "Кружок из видео · VOXO: бот, который делает кружки для Telegram из готового видео"
 
@@ -118,7 +119,7 @@ def guide_page(g):
             "about": {"@id": SITE + "#app"},
             "breadcrumb": {"@id": url + "#breadcrumb"},
             "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE, "width": 1200, "height": 630},
-            "datePublished": "2026-12-07",
+            "datePublished": UPDATED if g["slug"] in NEW_TODAY else "2026-12-07",
             "dateModified": UPDATED,
         },
         {
@@ -227,7 +228,10 @@ def guide_page(g):
           <span aria-current="page">{e(g['card'][0])}</span>
         </nav>
         <h1>{e(g['h1'])}</h1>
-        <p class="guide-answer"><span class="guide-answer-label">Коротко</span>{e(g['answer'])}</p>
+        <div class="guide-answer">
+          <p class="guide-answer-label">Коротко</p>
+          <p>{e(g['answer'])}</p>
+        </div>
         <p class="guide-article-lead">{e(g['lead'])}</p>
         <a class="btn-primary" data-hero-cta href="{bot}" target="_blank" rel="noopener">
           {TG_ICON}
