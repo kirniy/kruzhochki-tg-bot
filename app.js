@@ -345,14 +345,11 @@
     ctx.restore();
   };
 
-  // Interactive Circle Workbench
-  const circleShell = document.getElementById("circleShell");
-  const circleViewport = document.getElementById("circleViewport");
-  const previewVideo = document.getElementById("previewVideo");
-  const previewImage = document.getElementById("previewImage");
-  const ringCanvas = document.getElementById("ringCanvas");
-  const ringCtx = ringCanvas ? ringCanvas.getContext("2d") : null;
-  const circleTimer = document.getElementById("circleTimer");
+  // === Примерочная: a Telegram chat with several video notes ===
+  // Collapsed notes autoplay muted in a loop. A tap enlarges one, restarts it with sound and runs
+  // the white progress arc, exactly like a video note in iOS Telegram.
+  const tgChat = document.getElementById("tgChat");
+  const tgNotes = document.getElementById("tgNotes");
   const ringCaption = document.getElementById("ringCaption");
   const ringTierHint = document.getElementById("ringTierHint");
   const zoomRange = document.getElementById("zoomRange");
@@ -362,58 +359,360 @@
   const dropZone = document.getElementById("dropZone");
   const stageHint = document.getElementById("stageHint");
 
-  const VIDEO_SAMPLES = {
-    duo: { mp4: "assets/sample-duo.mp4", poster: "assets/sample-duo.jpg" },
-    dance: { mp4: "assets/sample-dance.mp4", poster: "assets/sample-dance.jpg" },
-    crowd: { mp4: "assets/sample-crowd.mp4", poster: "assets/sample-crowd.jpg" },
-  };
+  const CIRCLES_DIR = "assets/circles/";
+  const FALLBACK_CIRCLES = [
+    { src: "assets/sample-duo.mp4", poster: "assets/sample-duo.jpg", duration: 7 },
+    { src: "assets/sample-dance.mp4", poster: "assets/sample-dance.jpg", duration: 7 },
+    { src: "assets/sample-crowd.mp4", poster: "assets/sample-crowd.jpg", duration: 7 },
+  ];
+  const MAX_NOTES = 4;
+  const ARC_LEN = 2 * Math.PI * 48.9;
+  const HINT_DEFAULT = stageHint ? stageHint.textContent : "";
 
   let activeRing = "ambilight";
   let activeColor = "white";
-  let mainAmbiBins = null;
   let lastAmbiSample = 0;
-
-  let panX = 0;
-  let panY = 0;
+  let ambiCursor = 0;
   let zoom = 1.06;
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let startPanX = 0;
-  let startPanY = 0;
-  let currentObjectUrl = null;
   let fxTimeout = null;
+  let notes = [];
+  let expanded = null;
 
+  // Manifest entries may be plain file names or objects; paths are relative to assets/circles/.
+  const normalizeCircles = (raw) => {
+    const list = Array.isArray(raw) ? raw : raw && (raw.circles || raw.items || raw.videos);
+    if (!Array.isArray(list)) return [];
+    const resolve = (p) => (/^(https?:)?\/\//.test(p) || p.startsWith("/") || p.startsWith("assets/") ? p : CIRCLES_DIR + p);
+    return list
+      .map((item) => {
+        const o = typeof item === "string" ? { src: item } : item || {};
+        const src = o.src || o.video || o.mp4 || o.file || o.url;
+        if (!src || typeof src !== "string") return null;
+        const poster = o.poster || o.jpg || o.image || o.thumb || src.replace(/\.[a-z0-9]+$/i, ".jpg");
+        const duration = Number(o.duration || o.seconds || o.length) || 0;
+        const caption = typeof (o.caption || o.title) === "string" ? o.caption || o.title : "";
+        return { src: resolve(src), poster: resolve(poster), duration, caption };
+      })
+      .filter(Boolean);
+  };
+
+  const fmtTime = (sec) => {
+    const s = Math.max(0, Math.ceil(sec - 0.05));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  };
+
+  const NOTE_TIMES = ["23:41", "23:42", "23:44", "23:47"];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+  const noteMarkup = (c, i) => `
+    <div class="tg-note ${i % 2 === 0 ? "is-out" : "is-in"}" data-src="${esc(c.src)}" data-duration="${c.duration || 0}">
+      <div class="circle-viewport" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(c.caption || `Кружок ${i + 1}`)}. Нажмите, чтобы включить со звуком">
+        <video poster="${esc(c.poster)}" width="320" height="320" muted loop playsinline preload="none"></video>
+      </div>
+      <span class="tg-note-pill"><span class="tg-note-time">${fmtTime(c.duration || 7)}</span></span>
+      <span class="tg-note-meta" aria-hidden="true">${NOTE_TIMES[i % NOTE_TIMES.length]}</span>
+    </div>`;
+
+  const MUTE_ICON =
+    '<svg class="tg-note-mute" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6.1h2.3l3-2.5v8.8l-3-2.5H2.5V6.1z" fill="currentColor"/><path d="M10.4 6.2l3.2 3.6M13.6 6.2l-3.2 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+
+  // Adds everything a baked or freshly rendered note needs: ring canvas, progress arc, overlays.
+  const enhanceNote = (el) => {
+    const viewport = el.querySelector(".circle-viewport");
+    const video = viewport.querySelector("video");
+    if (!video.getAttribute("src") && el.dataset.src) video.setAttribute("src", el.dataset.src);
+    const image = document.createElement("img");
+    image.alt = "Загруженное фото внутри кружка";
+    image.draggable = false;
+    image.hidden = true;
+    viewport.appendChild(image);
+    viewport.insertAdjacentHTML(
+      "beforeend",
+      `<div class="fisheye-overlay" aria-hidden="true"></div>
+       <div class="outro-overlay" aria-hidden="true"><span class="outro-boom-core"></span><span class="outro-boom-wave"></span><span class="outro-flash"></span></div>
+       <canvas class="ring-canvas" width="400" height="400" aria-hidden="true"></canvas>`
+    );
+    el.insertAdjacentHTML(
+      "beforeend",
+      `<svg class="tg-note-arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.9" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" stroke-dasharray="${ARC_LEN.toFixed(2)}" stroke-dashoffset="${ARC_LEN.toFixed(2)}"/></svg>
+       <span class="tg-note-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.6v12.8a.8.8 0 001.2.7l10.4-6.4a.8.8 0 000-1.4L9.7 4.9a.8.8 0 00-1.2.7z" fill="currentColor"/></svg></span>`
+    );
+    const pill = el.querySelector(".tg-note-pill");
+    if (!pill.querySelector(".tg-note-mute")) pill.insertAdjacentHTML("beforeend", MUTE_ICON);
+    const canvas = viewport.querySelector("canvas");
+    const note = {
+      el,
+      viewport,
+      video,
+      image,
+      canvas,
+      ctx: canvas.getContext("2d"),
+      arc: el.querySelector(".tg-note-arc circle"),
+      timeEl: el.querySelector(".tg-note-time"),
+      duration: Number(el.dataset.duration) || 0,
+      bins: null,
+      panX: 0,
+      panY: 0,
+      visible: false,
+      objectUrl: null,
+      lastTime: "",
+    };
+    bindNote(note);
+    return note;
+  };
+
+  const applyPan = (note) => {
+    const maxOffset = Math.max(0, (zoom - 1) * (note.el.offsetWidth || 200) * 0.45);
+    note.panX = Math.max(-maxOffset, Math.min(maxOffset, note.panX));
+    note.panY = Math.max(-maxOffset, Math.min(maxOffset, note.panY));
+    note.viewport.style.setProperty("--pan-x", `${note.panX.toFixed(1)}px`);
+    note.viewport.style.setProperty("--pan-y", `${note.panY.toFixed(1)}px`);
+  };
   const applyTransform = () => {
-    const maxOffset = Math.max(0, (zoom - 1) * 145);
-    panX = Math.max(-maxOffset, Math.min(maxOffset, panX));
-    panY = Math.max(-maxOffset, Math.min(maxOffset, panY));
-    circleViewport.style.setProperty("--pan-x", `${panX.toFixed(1)}px`);
-    circleViewport.style.setProperty("--pan-y", `${panY.toFixed(1)}px`);
-    circleViewport.style.setProperty("--zoom", zoom.toFixed(2));
+    if (tgNotes) tgNotes.style.setProperty("--zoom", zoom.toFixed(2));
+    notes.forEach(applyPan);
   };
 
-  circleViewport.addEventListener("pointerdown", (e) => {
-    isDragging = true;
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
-    startPanX = panX;
-    startPanY = panY;
-    circleViewport.setPointerCapture(e.pointerId);
-  });
+  const hasSound = (note) => !note.video.hidden;
+  const playMuted = (note) => {
+    if (note.video.hidden || !note.visible || document.hidden) return;
+    note.video.muted = true;
+    note.video.loop = true;
+    note.video.play().catch(() => {});
+  };
 
-  circleViewport.addEventListener("pointermove", (e) => {
-    if (!isDragging) return;
-    panX = startPanX + (e.clientX - dragStartX);
-    panY = startPanY + (e.clientY - dragStartY);
+  const collapse = (note = expanded) => {
+    if (!note) return;
+    if (expanded === note) expanded = null;
+    note.el.classList.remove("is-expanded", "is-paused");
+    note.el.style.transform = "";
+    note.el.style.setProperty("--note-scale", "1");
+    note.viewport.setAttribute("aria-pressed", "false");
+    if (tgChat) tgChat.classList.toggle("has-expanded", Boolean(expanded));
+    note.video.muted = true;
+    note.video.loop = true;
+    if (note.visible) playMuted(note);
+    else note.video.pause();
+    if (stageHint && !expanded) stageHint.textContent = HINT_DEFAULT;
+  };
+
+  const expand = (note) => {
+    if (expanded && expanded !== note) collapse(expanded);
+    if (typeof silenceCinema === "function") silenceCinema();
+    const chatRect = tgChat.getBoundingClientRect();
+    const rect = note.el.getBoundingClientRect();
+    const base = rect.width;
+    const target = Math.min(chatRect.width - 8, 360, window.innerHeight - 140);
+    const scale = Math.max(1, target / base);
+    const half = (base * scale) / 2;
+    const cx = rect.left + base / 2;
+    const cy = rect.top + base / 2;
+    const toX = chatRect.left + chatRect.width / 2;
+    const toY = Math.max(chatRect.top + half, Math.min(chatRect.bottom - half, cy));
+    expanded = note;
+    note.el.style.setProperty("--note-scale", scale.toFixed(4));
+    note.el.style.transform = `translate3d(${(toX - cx).toFixed(1)}px, ${(toY - cy).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    note.el.classList.add("is-expanded");
+    note.el.classList.remove("is-paused");
+    note.viewport.setAttribute("aria-pressed", "true");
+    tgChat.classList.add("has-expanded");
+    kickFrameLoop();
+    if (hasSound(note)) {
+      note.video.loop = false;
+      note.video.muted = false;
+      try {
+        note.video.currentTime = 0;
+      } catch {
+        /* not seekable yet: playback starts from 0 anyway */
+      }
+      note.video.play().catch(() => {
+        // Sound was refused (no gesture): keep it playing muted rather than frozen
+        note.video.muted = true;
+        note.video.play().catch(() => {});
+      });
+    }
+    if (stageHint) stageHint.textContent = "Ещё нажатие ставит на паузу, нажатие мимо сворачивает кружок";
+  };
+
+  const togglePause = (note) => {
+    if (!hasSound(note)) return collapse(note);
+    if (note.video.paused) {
+      note.el.classList.remove("is-paused");
+      note.video.play().catch(() => {});
+    } else {
+      note.video.pause();
+      note.el.classList.add("is-paused");
+    }
+  };
+
+  const onNoteTap = (note) => {
+    engage();
+    if (expanded === note) togglePause(note);
+    else expand(note);
+  };
+
+  function bindNote(note) {
+    let dragging = false;
+    let moved = false;
+    let sx = 0;
+    let sy = 0;
+    let startPanX = 0;
+    let startPanY = 0;
+    note.viewport.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      moved = false;
+      sx = e.clientX;
+      sy = e.clientY;
+      startPanX = note.panX;
+      startPanY = note.panY;
+    });
+    note.viewport.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - sx;
+      const dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 7) return;
+      if (!moved) {
+        moved = true;
+        try {
+          note.viewport.setPointerCapture(e.pointerId);
+        } catch {
+          /* pointer already released */
+        }
+      }
+      const s = expanded === note ? Number(note.el.style.getPropertyValue("--note-scale")) || 1 : 1;
+      note.panX = startPanX + dx / s;
+      note.panY = startPanY + dy / s;
+      applyPan(note);
+    });
+    const end = () => {
+      dragging = false;
+    };
+    note.viewport.addEventListener("pointerup", end);
+    note.viewport.addEventListener("pointercancel", end);
+    note.viewport.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (moved) {
+        moved = false;
+        return;
+      }
+      onNoteTap(note);
+    });
+    note.viewport.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        onNoteTap(note);
+      }
+    });
+    note.video.addEventListener("ended", () => {
+      if (expanded === note) collapse(note);
+    });
+    note.video.addEventListener("loadedmetadata", () => {
+      if (Number.isFinite(note.video.duration)) note.duration = note.video.duration;
+    });
+  }
+
+  // Play only what is on screen; an enlarged note that scrolls away shrinks back and mutes.
+  const noteObs =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const note = notes.find((n) => n.el === entry.target);
+              if (!note) return;
+              note.visible = entry.isIntersecting;
+              if (expanded === note) {
+                if (entry.intersectionRatio < 0.35) collapse(note);
+                return;
+              }
+              if (note.visible) playMuted(note);
+              else note.video.pause();
+            });
+          },
+          { threshold: [0, 0.35, 0.6] }
+        )
+      : null;
+
+  const mountNotes = () => {
+    if (!tgNotes) return;
+    if (expanded) collapse(expanded);
+    if (noteObs) notes.forEach((n) => noteObs.unobserve(n.el));
+    notes = Array.from(tgNotes.querySelectorAll(".tg-note")).map(enhanceNote);
+    notes.forEach((n) => {
+      if (noteObs) noteObs.observe(n.el);
+      else {
+        n.visible = true;
+        playMuted(n);
+      }
+    });
     applyTransform();
-  });
-
-  const endDrag = () => {
-    isDragging = false;
   };
-  circleViewport.addEventListener("pointerup", endDrag);
-  circleViewport.addEventListener("pointercancel", endDrag);
+
+  const signature = (list) => list.map((c) => c.src).join("|");
+  let allCircles = FALLBACK_CIRCLES;
+  let circleOffset = 0;
+  const moreCirclesBtn = document.getElementById("moreCircles");
+  const renderNotes = (list) => {
+    if (!tgNotes || !list.length) return;
+    notes.forEach((n) => n.objectUrl && URL.revokeObjectURL(n.objectUrl));
+    tgNotes.innerHTML = list.map(noteMarkup).join("");
+    tgNotes.dataset.signature = signature(list);
+    mountNotes();
+  };
+  const setCircles = (list) => {
+    allCircles = list;
+    circleOffset = 0;
+    if (moreCirclesBtn) moreCirclesBtn.hidden = list.length <= MAX_NOTES;
+  };
+  if (moreCirclesBtn) {
+    moreCirclesBtn.addEventListener("click", () => {
+      circleOffset = (circleOffset + MAX_NOTES) % allCircles.length;
+      const next = [];
+      for (let i = 0; i < Math.min(MAX_NOTES, allCircles.length); i += 1) {
+        next.push(allCircles[(circleOffset + i) % allCircles.length]);
+      }
+      renderNotes(next);
+      if (uploadLabel) uploadLabel.textContent = "Загрузить своё видео или фото с устройства";
+    });
+  }
+
+  if (tgNotes) {
+    if (tgNotes.querySelector(".tg-note")) mountNotes();
+    else renderNotes(FALLBACK_CIRCLES);
+    // The page ships with the circles baked in at build time; the manifest wins if it has changed since.
+    const refreshFromManifest = () => {
+      fetch(`${CIRCLES_DIR}circles.json`, { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((raw) => {
+          const list = normalizeCircles(raw);
+          if (!list.length) return;
+          setCircles(list);
+          const first = list.slice(0, MAX_NOTES);
+          if (signature(first) === tgNotes.dataset.signature) return;
+          if (expanded || notes.some((n) => n.objectUrl)) return; // the visitor is busy with the demo
+          renderNotes(first);
+        })
+        .catch(() => {});
+    };
+    if (document.readyState === "complete") setTimeout(refreshFromManifest, 1200);
+    else window.addEventListener("load", () => setTimeout(refreshFromManifest, 1200), { once: true });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (!expanded) return;
+    if (e.target.closest && e.target.closest(".workbench-controls")) return;
+    collapse(expanded);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && expanded) {
+      const note = expanded;
+      collapse(note);
+      note.viewport.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && expanded) collapse(expanded);
+    else if (!document.hidden) notes.forEach(playMuted);
+  });
+  window.addEventListener("resize", () => expanded && collapse(expanded), { passive: true });
 
   zoomRange.addEventListener("input", () => {
     const pct = Number(zoomRange.value);
@@ -452,22 +751,23 @@
     return posterCache.get(src);
   };
   const ambiSource = (video) => (engaged ? video : posterFor(video) || video);
-  const engage = () => {
+  function engage() {
+    if (engaged) return;
     engaged = true;
     ["pointerdown", "touchstart", "keydown", "scroll", "pointermove"].forEach((evt) =>
       window.removeEventListener(evt, engage)
     );
-  };
+  }
   ["pointerdown", "touchstart", "keydown", "scroll", "pointermove"].forEach((evt) =>
     window.addEventListener(evt, engage, { passive: true })
   );
   window.addEventListener("load", () => setTimeout(engage, 7000), { once: true });
+
   if ("IntersectionObserver" in window) {
     const visObs = new IntersectionObserver(
       (entries) => entries.forEach((entry) => onScreen.set(entry.target, entry.isIntersecting)),
       { rootMargin: "120px 0px" }
     );
-    if (ringCanvas) visObs.observe(ringCanvas);
     demoPortals.forEach((d) => d.canvas && visObs.observe(d.canvas));
   }
 
@@ -475,48 +775,46 @@
   const FALLBACK_LOOP = 7000;
 
   const renderFrame = (now) => {
-    let p = 0.45;
-    let seconds = 3;
-
-    if (!previewVideo.hidden && previewVideo.duration && Number.isFinite(previewVideo.duration)) {
-      const cap = Math.min(previewVideo.duration, 60);
-      const cur = previewVideo.currentTime % cap;
-      p = Math.max(0.02, cur / cap);
-      seconds = Math.floor(cur);
-    } else if (!prefersReducedMotion) {
-      const elapsed = (now - fallbackStart) % FALLBACK_LOOP;
-      p = elapsed / FALLBACK_LOOP;
-      seconds = Math.floor(p * 7);
-    }
-
-    if (circleTimer) {
-      circleTimer.textContent = `0:${String(seconds).padStart(2, "0")}`;
-    }
-
-    const mainVisible = isOnScreen(ringCanvas);
     const shouldSampleAmbi = now - lastAmbiSample > 90;
+    const ringColor = RING_COLORS[activeColor] || RING_COLORS.white;
+
+    // One note per tick gets fresh Ambilight colours; the enlarged one always does.
+    let sampleNote = null;
+    if (shouldSampleAmbi && activeRing === "ambilight" && notes.length) {
+      ambiCursor = (ambiCursor + 1) % notes.length;
+      sampleNote = expanded || notes[ambiCursor];
+    }
+
+    notes.forEach((note) => {
+      if (!note.visible) return;
+      const video = note.video;
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? Math.min(video.duration, 60) : note.duration || 7;
+      let cur = 0;
+      if (!video.hidden) cur = Math.min(video.currentTime || 0, dur);
+      else if (!prefersReducedMotion) cur = (((now - fallbackStart) % FALLBACK_LOOP) / FALLBACK_LOOP) * dur;
+      const p = Math.max(0.02, dur ? cur / dur : 0.45);
+
+      const label = fmtTime(dur - cur);
+      if (label !== note.lastTime) {
+        note.lastTime = label;
+        note.timeEl.textContent = label;
+      }
+      if (expanded === note) {
+        note.arc.setAttribute("stroke-dashoffset", (ARC_LEN * (1 - Math.min(1, cur / dur))).toFixed(2));
+      }
+      if (note === sampleNote) {
+        note.bins = sampleBorderColors(video.hidden ? note.image : ambiSource(video), note.bins);
+      }
+      drawBotRing(note.ctx, note.canvas.width, activeRing, ringColor, p, note.bins);
+    });
+
     if (shouldSampleAmbi) {
       lastAmbiSample = now;
-      const srcEl = previewVideo.hidden ? previewImage : ambiSource(previewVideo);
-      if (activeRing === "ambilight" && mainVisible) {
-        mainAmbiBins = sampleBorderColors(srcEl, mainAmbiBins);
-      }
       demoPortals.forEach((d) => {
         if (d.style === "ambilight" && d.video && isOnScreen(d.canvas)) {
           d.ambiBins = sampleBorderColors(ambiSource(d.video), d.ambiBins);
         }
       });
-    }
-
-    if (ringCtx && ringCanvas && mainVisible) {
-      drawBotRing(
-        ringCtx,
-        ringCanvas.width,
-        activeRing,
-        RING_COLORS[activeColor] || RING_COLORS.white,
-        p,
-        mainAmbiBins
-      );
     }
 
     demoPortals.forEach((d) => {
@@ -530,18 +828,24 @@
       drawBotRing(d.ctx, d.canvas.width, d.style, RING_COLORS.white, dp, d.ambiBins);
     });
 
-    if (!prefersReducedMotion && !document.hidden) {
-      requestAnimationFrame(renderFrame);
-    }
+    if ((!prefersReducedMotion || expanded) && !document.hidden) kickFrameLoop();
   };
+  let frameRaf = 0;
+  function kickFrameLoop() {
+    if (frameRaf) return;
+    frameRaf = requestAnimationFrame((t) => {
+      frameRaf = 0;
+      renderFrame(t);
+    });
+  }
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !prefersReducedMotion) requestAnimationFrame(renderFrame);
+    if (!document.hidden) kickFrameLoop();
   });
-
+  kickFrameLoop();
   if (prefersReducedMotion) {
-    renderFrame(performance.now());
-  } else {
-    requestAnimationFrame(renderFrame);
+    // No free-running loop: redraw when something actually changes
+    tgNotes && tgNotes.addEventListener("click", () => setTimeout(kickFrameLoop, 0));
+    setInterval(() => !document.hidden && kickFrameLoop(), 1000);
   }
 
   const activateInGroup = (btn, selector) => {
@@ -554,27 +858,6 @@
     });
   };
 
-  document.querySelectorAll("[data-sample]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activateInGroup(btn, ".seg-item");
-      const sample = VIDEO_SAMPLES[btn.dataset.sample] || VIDEO_SAMPLES.duo;
-      if (currentObjectUrl) {
-        URL.revokeObjectURL(currentObjectUrl);
-        currentObjectUrl = null;
-      }
-      previewImage.hidden = true;
-      previewVideo.hidden = false;
-      previewVideo.poster = sample.poster;
-      previewVideo.src = sample.mp4;
-      previewVideo.play().catch(() => {});
-      uploadLabel.textContent = "Загрузить своё видео или фото с устройства";
-      stageHint.textContent = "Потяните видео внутри круга или перетащите сюда свой файл";
-      panX = 0;
-      panY = 0;
-      applyTransform();
-    });
-  });
-
   document.querySelectorAll("[data-ring]").forEach((btn) => {
     btn.addEventListener("click", () => {
       activateInGroup(btn, ".seg-item");
@@ -586,7 +869,7 @@
       if (ringTierHint) {
         ringTierHint.textContent = "Все 8 бесплатны";
       }
-      if (prefersReducedMotion) renderFrame(performance.now());
+      if (prefersReducedMotion) kickFrameLoop();
     });
   });
 
@@ -599,18 +882,22 @@
         const hairlineBtn = document.querySelector('[data-ring="hairline"]');
         if (hairlineBtn) hairlineBtn.click();
       } else if (prefersReducedMotion) {
-        renderFrame(performance.now());
+        kickFrameLoop();
       }
     });
   });
 
+  // Effects play on the enlarged note, or on the first one that is on screen
+  const fxTarget = () => expanded || notes.find((n) => n.visible) || notes[0];
   const triggerOutro = (cls) => {
-    circleShell.classList.remove("is-booming", "is-flashing");
-    void circleShell.offsetWidth;
-    circleShell.classList.add(cls);
+    const note = fxTarget();
+    if (!note) return;
+    notes.forEach((n) => n.el.classList.remove("is-booming", "is-flashing"));
+    void note.el.offsetWidth;
+    note.el.classList.add(cls);
     clearTimeout(fxTimeout);
     fxTimeout = setTimeout(() => {
-      circleShell.classList.remove("is-booming", "is-flashing");
+      note.el.classList.remove("is-booming", "is-flashing");
     }, 760);
   };
 
@@ -618,7 +905,7 @@
     btn.addEventListener("click", () => {
       activateInGroup(btn, ".seg-item");
       const fx = btn.dataset.fx;
-      circleShell.classList.toggle("is-fisheye", fx === "fisheye");
+      if (tgNotes) tgNotes.classList.toggle("is-fisheye", fx === "fisheye");
       if (fx === "fisheye" && zoom < 1.18) {
         zoom = 1.24;
         zoomRange.value = "124";
@@ -630,34 +917,45 @@
     });
   });
 
+  // The visitor's own file replaces the newest (last visible) note in the chat
   const handleFile = (file) => {
     if (!file) return;
-    if (currentObjectUrl) {
-      URL.revokeObjectURL(currentObjectUrl);
-    }
-    currentObjectUrl = URL.createObjectURL(file);
-    panX = 0;
-    panY = 0;
+    const candidates = notes.filter((n) => n.el.offsetParent !== null);
+    const note = candidates[candidates.length - 1] || notes[notes.length - 1];
+    if (!note) return;
+    if (expanded) collapse(expanded);
+    if (note.objectUrl) URL.revokeObjectURL(note.objectUrl);
+    note.objectUrl = URL.createObjectURL(file);
+    note.panX = 0;
+    note.panY = 0;
+    note.bins = null;
     zoom = 1.12;
     zoomRange.value = "112";
     zoomValue.textContent = "112%";
     applyTransform();
 
     if (file.type.startsWith("video/")) {
-      previewImage.hidden = true;
-      previewVideo.hidden = false;
-      previewVideo.src = currentObjectUrl;
-      previewVideo.play().catch(() => {});
+      note.image.hidden = true;
+      note.video.hidden = false;
+      note.video.removeAttribute("poster");
+      note.video.src = note.objectUrl;
+      note.duration = 0;
+      note.visible = true;
+      playMuted(note);
       uploadLabel.textContent = `Ваше видео: ${file.name.slice(0, 28)}`;
-      stageHint.textContent = "Видео играет в круге. Потяните кадр, чтобы выставить центр";
+      stageHint.textContent = "Ваше видео в чате. Нажмите на кружок, чтобы включить звук";
     } else if (file.type.startsWith("image/")) {
-      previewVideo.pause();
-      previewVideo.hidden = true;
-      previewImage.hidden = false;
-      previewImage.src = currentObjectUrl;
+      note.video.pause();
+      note.video.hidden = true;
+      note.image.hidden = false;
+      note.image.src = note.objectUrl;
       uploadLabel.textContent = `Ваше фото: ${file.name.slice(0, 28)}`;
       stageHint.textContent = "Фото в круге. Двигайте кадр и выберите живое кольцо";
+    } else {
+      return;
     }
+    engage();
+    note.el.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
 
   fileInput.addEventListener("change", (e) => {
@@ -908,8 +1206,19 @@
       const unmuted = !cinemaVideo.muted;
       cinemaSoundBtn.setAttribute("aria-pressed", unmuted ? "true" : "false");
       cinemaSoundBtn.textContent = unmuted ? "Выключить звук" : "Включить озвучку";
-      if (unmuted) cinemaVideo.play().catch(() => {});
+      if (unmuted) {
+        if (expanded) collapse(expanded); // one sound at a time
+        cinemaVideo.play().catch(() => {});
+      }
     });
+  }
+  function silenceCinema() {
+    if (!cinemaVideo || cinemaVideo.muted) return;
+    cinemaVideo.muted = true;
+    if (cinemaSoundBtn) {
+      cinemaSoundBtn.setAttribute("aria-pressed", "false");
+      cinemaSoundBtn.textContent = "Включить озвучку";
+    }
   }
 
   // === Interactive 3D Talking Animoji Voice Studio ===

@@ -603,6 +603,58 @@ def llms(home_faq, full=False):
     return "\n".join(out)
 
 
+NOTE_TIMES = ["23:41", "23:42", "23:44", "23:47"]
+FALLBACK_CIRCLES = [
+    {"src": "assets/sample-duo.mp4", "poster": "assets/sample-duo.jpg", "duration": 7},
+    {"src": "assets/sample-dance.mp4", "poster": "assets/sample-dance.jpg", "duration": 7},
+    {"src": "assets/sample-crowd.mp4", "poster": "assets/sample-crowd.jpg", "duration": 7},
+]
+
+
+def home_notes():
+    """Bake the first circles of assets/circles/circles.json into the home page chat demo.
+
+    app.js hydrates this markup and re-reads the manifest at idle, so the page still
+    works when the manifest changes without a rebuild. Markup mirrors noteMarkup() in app.js.
+    """
+    import json
+
+    manifest = os.path.join(ROOT, "assets", "circles", "circles.json")
+    circles = FALLBACK_CIRCLES
+    if os.path.exists(manifest):
+        raw = json.load(open(manifest, encoding="utf-8"))
+        items = raw if isinstance(raw, list) else raw.get("circles", [])
+        items = [c for c in items if isinstance(c, dict) and c.get("src") and c.get("poster")]
+        items = [c for c in items if os.path.exists(os.path.join(ROOT, c["src"]))]
+        if items:
+            circles = items
+    circles = circles[:4]
+    out = []
+    for i, c in enumerate(circles):
+        label = html.escape(c.get("caption") or "Кружок %d" % (i + 1), quote=True)
+        m, s = divmod(int(c.get("duration") or 7), 60)
+        out.append(
+            f"""
+              <div class="tg-note {'is-out' if i % 2 == 0 else 'is-in'}" data-src="{c['src']}" data-duration="{c.get('duration') or 0}">
+                <div class="circle-viewport" role="button" tabindex="0" aria-pressed="false" aria-label="{label}. Нажмите, чтобы включить со звуком">
+                  <video poster="{c['poster']}" width="320" height="320" muted loop playsinline preload="none"></video>
+                </div>
+                <span class="tg-note-pill"><span class="tg-note-time">{m}:{s:02d}</span></span>
+                <span class="tg-note-meta" aria-hidden="true">{NOTE_TIMES[i % 4]}</span>
+              </div>"""
+        )
+    path = os.path.join(ROOT, "index.html")
+    src = open(path, encoding="utf-8").read()
+    sig = "|".join(c["src"] for c in circles)
+    block = "<!-- notes:start -->" + "".join(out) + "\n              <!-- notes:end -->"
+    src, n = re.subn(r"<!-- notes:start -->.*?<!-- notes:end -->", lambda _m: block, src, flags=re.S)
+    assert n == 1, "notes markers missing in index.html"
+    src, n = re.subn(r'<div class="tg-notes" id="tgNotes"[^>]*>', '<div class="tg-notes" id="tgNotes" data-signature="%s">' % sig, src)
+    assert n == 1
+    open(path, "w", encoding="utf-8").write(src)
+    return len(circles)
+
+
 def write(rel, text):
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -617,6 +669,7 @@ def main():
     for g in GUIDES:
         assert len(g["desc"]) <= 175, (g["slug"], len(g["desc"]))
         write(g["slug"] + "/index.html", guide_page(g))
+    home_notes()
     home_faq, _ = home_ld()
     write("sitemap.xml", sitemap())
     write("robots.txt", ROBOTS)

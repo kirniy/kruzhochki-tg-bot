@@ -35,7 +35,7 @@
 
   <link rel="preload" href="assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/sample-duo.jpg" as="image" fetchpriority="high" />
+  <link rel="preload" href="assets/circles/vnvnc-01.jpg" as="image" />
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add("js");</script>
 
@@ -406,59 +406,57 @@
 
       <div class="workbench" id="preview" aria-label="Интерактивная примерочная реальных колец бота">
         <div class="workbench-stage" id="dropZone">
-          <div class="chat-chrome">
-            <div class="chat-bubble-in">Скинь кружок с вчерашней тусовки!</div>
-            <div class="circle-shell" id="circleShell">
-              <div class="circle-viewport" id="circleViewport" title="Потяните, чтобы сдвинуть кадр">
-                <video
-                  id="previewVideo"
-                  src="assets/sample-duo.mp4"
-                  poster="assets/sample-duo.jpg"
-                  width="320"
-                  height="320"
-                  aria-label="Пример кружка из видео с вечеринки"
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                ></video>
-                <img id="previewImage" alt="Загруженное фото внутри кружка" width="320" height="320" decoding="async" draggable="false" hidden />
-                <div class="fisheye-overlay" id="fisheyeOverlay" aria-hidden="true"></div>
-                <div class="outro-overlay" id="outroOverlay" aria-hidden="true">
-                  <span class="outro-boom-core"></span>
-                  <span class="outro-boom-wave"></span>
-                  <span class="outro-flash"></span>
+          <div class="chat-chrome tg-chat" id="tgChat">
+            <div class="chat-bubble-in">Скинь кружки с вчерашней тусовки!</div>
+            <div class="tg-notes" id="tgNotes" data-signature="assets/circles/vnvnc-01.mp4|assets/circles/vnvnc-02.mp4|assets/circles/vnvnc-03.mp4|assets/circles/vnvnc-04.mp4">
+              <!-- notes:start -->
+              <div class="tg-note is-out" data-src="assets/circles/vnvnc-01.mp4" data-duration="7">
+                <div class="circle-viewport" role="button" tabindex="0" aria-pressed="false" aria-label="Гости с напитками и танцы. Нажмите, чтобы включить со звуком">
+                  <video poster="assets/circles/vnvnc-01.jpg" width="320" height="320" muted loop playsinline preload="none"></video>
                 </div>
-                <!-- Exact Canvas 2D port of bot/ringfx.py hairline rings inside the circle edge -->
-                <canvas class="ring-canvas" id="ringCanvas" width="320" height="320" aria-hidden="true"></canvas>
+                <span class="tg-note-pill"><span class="tg-note-time">0:07</span></span>
+                <span class="tg-note-meta" aria-hidden="true">23:41</span>
               </div>
-
-              <span class="circle-timer" id="circleTimer">0:03</span>
-              <span class="circle-mute" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none"><path d="M3 6.2h2.4L8.6 3.5v9l-3.2-2.7H3V6.2z" fill="currentColor"/><path d="M11 5.8a3.2 3.2 0 010 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              </span>
+              <div class="tg-note is-in" data-src="assets/circles/vnvnc-02.mp4" data-duration="7">
+                <div class="circle-viewport" role="button" tabindex="0" aria-pressed="false" aria-label="Диджей и танцпол. Нажмите, чтобы включить со звуком">
+                  <video poster="assets/circles/vnvnc-02.jpg" width="320" height="320" muted loop playsinline preload="none"></video>
+                </div>
+                <span class="tg-note-pill"><span class="tg-note-time">0:07</span></span>
+                <span class="tg-note-meta" aria-hidden="true">23:42</span>
+              </div>
+              <div class="tg-note is-out" data-src="assets/circles/vnvnc-03.mp4" data-duration="7">
+                <div class="circle-viewport" role="button" tabindex="0" aria-pressed="false" aria-label="Танцы на сцене. Нажмите, чтобы включить со звуком">
+                  <video poster="assets/circles/vnvnc-03.jpg" width="320" height="320" muted loop playsinline preload="none"></video>
+                </div>
+                <span class="tg-note-pill"><span class="tg-note-time">0:07</span></span>
+                <span class="tg-note-meta" aria-hidden="true">23:44</span>
+              </div>
+              <div class="tg-note is-in" data-src="assets/circles/vnvnc-04.mp4" data-duration="7">
+                <div class="circle-viewport" role="button" tabindex="0" aria-pressed="false" aria-label="Танцоры в неоне. Нажмите, чтобы включить со звуком">
+                  <video poster="assets/circles/vnvnc-04.jpg" width="320" height="320" muted loop playsinline preload="none"></video>
+                </div>
+                <span class="tg-note-pill"><span class="tg-note-time">0:07</span></span>
+                <span class="tg-note-meta" aria-hidden="true">23:47</span>
+              </div>
+              <!-- notes:end -->
             </div>
             <div class="ring-live-caption" id="ringCaption">Свет · тонкая линия и мягкий свет цветами видео</div>
-            <div class="wb-bot-kb" aria-hidden="true">
-              <span class="wb-bot-btn">↗ Как переслать</span>
-              <span class="wb-bot-btn">⚙ Оформление</span>
+            <div class="wb-bot-kb">
+              <a class="wb-bot-btn" href="#hide-sender">↗ Как переслать</a>
+              <a class="wb-bot-btn" href="#wbControls">⚙ Оформление</a>
             </div>
-            <div class="chat-hint" id="stageHint">Потяните видео внутри круга или перетащите сюда свой файл</div>
+            <div class="chat-hint" id="stageHint">Нажмите на кружок: он увеличится и заиграет со звуком</div>
           </div>
         </div>
 
-        <div class="workbench-controls">
+        <div class="workbench-controls" id="wbControls">
           <div class="control-block">
-            <label class="control-label" for="fileInput">Реальные видео или ваш файл</label>
+            <label class="control-label" for="fileInput">Кружки в чате или ваш файл</label>
             <label class="upload-trigger" for="fileInput">
               <input type="file" id="fileInput" accept="video/*,image/*" hidden />
               <span id="uploadLabel">Загрузить своё видео или фото с устройства</span>
             </label>
-            <div class="segmented" role="radiogroup" aria-label="Живые видеопримеры">
-              <button type="button" class="seg-item is-active" data-sample="duo" role="radio" aria-checked="true">Вечеринка</button>
-              <button type="button" class="seg-item" data-sample="dance" role="radio" aria-checked="false">Танцпол</button>
-              <button type="button" class="seg-item" data-sample="crowd" role="radio" aria-checked="false">Компания</button>
-            </div>
+            <button type="button" class="more-circles" id="moreCircles" hidden>Показать другие кружки</button>
           </div>
 
           <div class="control-block">

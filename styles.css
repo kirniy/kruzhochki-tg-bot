@@ -368,8 +368,8 @@ input {
   pointer-events: none;
 }
 
-.circle-shell.is-fisheye .circle-viewport img,
-.circle-shell.is-fisheye .circle-viewport video {
+.tg-notes.is-fisheye .circle-viewport img,
+.tg-notes.is-fisheye .circle-viewport video {
   filter: contrast(1.1) saturate(1.18);
 }
 
@@ -386,7 +386,7 @@ input {
   transition: opacity 220ms var(--ease-out);
 }
 
-.circle-shell.is-fisheye .fisheye-overlay {
+.tg-notes.is-fisheye .fisheye-overlay {
   opacity: 1;
 }
 
@@ -425,19 +425,19 @@ input {
   opacity: 0;
 }
 
-.circle-shell.is-booming .outro-boom-core {
+.tg-note.is-booming .outro-boom-core {
   animation: boomCore 720ms var(--ease-out) forwards;
 }
 
-.circle-shell.is-booming .outro-boom-wave {
+.tg-note.is-booming .outro-boom-wave {
   animation: boomWave 720ms var(--ease-out) forwards;
 }
 
-.circle-shell.is-booming .circle-viewport {
+.tg-note.is-booming .circle-viewport {
   animation: boomShake 420ms ease-out;
 }
 
-.circle-shell.is-flashing .outro-flash {
+.tg-note.is-flashing .outro-flash {
   animation: cameraFlash 540ms var(--ease-out) forwards;
 }
 
@@ -2831,4 +2831,269 @@ h3 {
   .site-header {
     display: none;
   }
+}
+
+
+/* =====================================================================
+   v8 Примерочная: Telegram chat with tappable video notes
+   ===================================================================== */
+
+.tg-chat {
+  align-items: stretch;
+  gap: 12px;
+}
+
+.tg-chat > .chat-bubble-in,
+.tg-chat > .ring-live-caption,
+.tg-chat > .wb-bot-kb,
+.tg-chat > .chat-hint {
+  transition: opacity 220ms var(--ease-out);
+}
+
+.tg-chat > .ring-live-caption,
+.tg-chat > .chat-hint {
+  text-align: center;
+}
+
+.tg-chat > .chat-hint {
+  min-height: 2.9em;
+}
+
+.tg-chat > .wb-bot-kb {
+  align-self: center;
+  margin-top: 4px;
+}
+
+.tg-notes {
+  --note-size: 184px;
+  --zoom: 1.06;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tg-note {
+  --note-scale: 1;
+  position: relative;
+  z-index: 1;
+  width: var(--note-size);
+  height: var(--note-size);
+  flex: none;
+  border-radius: 50%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 440ms cubic-bezier(0.3, 1.32, 0.5, 1),
+    opacity 220ms var(--ease-out),
+    z-index 0s linear 440ms;
+}
+
+.tg-note + .tg-note {
+  margin-top: -26px;
+}
+
+.tg-note.is-out {
+  align-self: flex-end;
+}
+
+.tg-note.is-in {
+  align-self: flex-start;
+}
+
+.tg-note.is-expanded {
+  z-index: 6;
+  transition:
+    transform 440ms cubic-bezier(0.3, 1.32, 0.5, 1),
+    opacity 220ms var(--ease-out),
+    z-index 0s;
+}
+
+.tg-note .circle-viewport {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: pan-y;
+  box-shadow: 0 0 0 1px rgba(10, 18, 32, 0.1), 0 16px 34px -18px rgba(10, 18, 32, 0.42);
+}
+
+.tg-note.is-expanded .circle-viewport {
+  touch-action: none;
+}
+
+.tg-note .circle-viewport:focus-visible {
+  outline: 2px solid var(--accent, #0066dd);
+  outline-offset: 4px;
+}
+
+/* Everything else in the chat steps back while one note plays with sound */
+.tg-chat.has-expanded .tg-note:not(.is-expanded),
+.tg-chat.has-expanded > .chat-bubble-in,
+.tg-chat.has-expanded > .ring-live-caption,
+.tg-chat.has-expanded > .wb-bot-kb {
+  opacity: 0.38;
+}
+
+/* Duration pill and message time keep their size while the note grows */
+.tg-note-pill,
+.tg-note-meta {
+  position: absolute;
+  bottom: 2px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(10, 18, 32, 0.56);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transform: scale(calc(1 / var(--note-scale, 1)));
+  transition: transform 440ms cubic-bezier(0.3, 1.32, 0.5, 1), opacity 180ms var(--ease-out);
+}
+
+.tg-note-pill {
+  left: 0;
+  transform-origin: left bottom;
+}
+
+.tg-note-meta {
+  right: 0;
+  transform-origin: right bottom;
+  background: rgba(10, 18, 32, 0.34);
+}
+
+.tg-note-mute {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  transition: opacity 180ms var(--ease-out);
+}
+
+.tg-note.is-expanded .tg-note-mute {
+  display: none;
+}
+
+/* White playback arc, clockwise from 12 o'clock, just outside the frame */
+.tg-note-arc {
+  position: absolute;
+  inset: -3.2%;
+  width: 106.4%;
+  height: 106.4%;
+  transform: rotate(-90deg);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px rgba(10, 18, 32, 0.45));
+  transition: opacity 200ms var(--ease-out);
+}
+
+.tg-note.is-expanded .tg-note-arc {
+  opacity: 1;
+}
+
+.tg-note-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 26%;
+  height: 26%;
+  margin: -13% 0 0 -13%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(10, 18, 32, 0.5);
+  color: #ffffff;
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1), transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tg-note-play svg {
+  width: 46%;
+  height: 46%;
+  margin-left: 6%;
+}
+
+.tg-note.is-paused .tg-note-play {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.more-circles {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface, #ffffff);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.more-circles:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .more-circles:hover {
+    background: #eef5fd;
+  }
+  .wb-bot-kb a.wb-bot-btn:hover {
+    background: rgba(14, 22, 33, 0.96);
+  }
+}
+
+.wb-bot-kb a.wb-bot-btn {
+  text-decoration: none;
+  transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.wb-bot-kb a.wb-bot-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 640px) {
+  .tg-notes {
+    --note-size: 150px;
+  }
+  .tg-note + .tg-note {
+    margin-top: -18px;
+  }
+  .tg-note:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-note,
+  .tg-note.is-expanded,
+  .tg-note-pill,
+  .tg-note-meta,
+  .tg-note-play {
+    transition: opacity 200ms ease;
+  }
+  .tg-note.is-expanded {
+    animation: tgNoteFade 220ms ease;
+  }
+  .tg-note.is-paused .tg-note-play,
+  .tg-note-play {
+    transform: none;
+  }
+}
+
+@keyframes tgNoteFade {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
 }

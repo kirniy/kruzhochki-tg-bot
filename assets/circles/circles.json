@@ -1,0 +1,54 @@
+{
+ "source": "vnvnc_spb",
+ "circles": [
+  {
+   "id": "vnvnc-01",
+   "src": "assets/circles/vnvnc-01.mp4",
+   "poster": "assets/circles/vnvnc-01.jpg",
+   "duration": 7,
+   "caption": "Гости с напитками и танцы"
+  },
+  {
+   "id": "vnvnc-02",
+   "src": "assets/circles/vnvnc-02.mp4",
+   "poster": "assets/circles/vnvnc-02.jpg",
+   "duration": 7,
+   "caption": "Диджей и танцпол"
+  },
+  {
+   "id": "vnvnc-03",
+   "src": "assets/circles/vnvnc-03.mp4",
+   "poster": "assets/circles/vnvnc-03.jpg",
+   "duration": 7,
+   "caption": "Танцы на сцене"
+  },
+  {
+   "id": "vnvnc-04",
+   "src": "assets/circles/vnvnc-04.mp4",
+   "poster": "assets/circles/vnvnc-04.jpg",
+   "duration": 7,
+   "caption": "Танцоры в неоне"
+  },
+  {
+   "id": "vnvnc-05",
+   "src": "assets/circles/vnvnc-05.mp4",
+   "poster": "assets/circles/vnvnc-05.jpg",
+   "duration": 7,
+   "caption": "Толпа вокруг танцора"
+  },
+  {
+   "id": "vnvnc-06",
+   "src": "assets/circles/vnvnc-06.mp4",
+   "poster": "assets/circles/vnvnc-06.jpg",
+   "duration": 7,
+   "caption": "Микрофон и танцоры"
+  },
+  {
+   "id": "vnvnc-07",
+   "src": "assets/circles/vnvnc-07.mp4",
+   "poster": "assets/circles/vnvnc-07.jpg",
+   "duration": 7,
+   "caption": "Дым и толпа у сцены"
+  }
+ ]
+}
