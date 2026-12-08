@@ -1,3 +1,4 @@
 .DS_Store
 BOTFATHER_ASO.md
 .vercel
+__pycache__/

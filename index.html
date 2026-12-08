@@ -2,12 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Сделать кружок из видео в Telegram бесплатно | Кружок из видео · VOXO</title>
-  <meta name="description" content="Превратите любое видео из галереи, фото или голосовое в кружок для Telegram за 2–3 секунды. Полностью бесплатно, на iPhone, Android и компьютере. 8 колец, фишай и 27 3D-персонажей. Первый кружок всегда без подписок на каналы." />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#060A12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Сделать кружок из видео в Telegram бесплатно · бот VOXO</title>
+  <meta name="description" content="Бот @kruzhochki_tg_bot делает кружок из готового видео, фото или голосового в Telegram за 2–3 секунды. Бесплатно, без водяного знака, на iPhone, Android и компьютере." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#f6f9fc" />
+  <meta name="format-detection" content="telephone=no" />
   <link rel="canonical" href="https://kruzhki.kirniy.dev/" />
+  <link rel="alternate" hreflang="ru" href="https://kruzhki.kirniy.dev/" />
+  <link rel="alternate" hreflang="x-default" href="https://kruzhki.kirniy.dev/" />
+  <link rel="alternate" type="text/plain" href="https://kruzhki.kirniy.dev/llms.txt" title="Описание бота для ИИ-ассистентов (llms.txt)" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -16,97 +20,344 @@
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="Кружок из видео · VOXO" />
   <meta property="og:url" content="https://kruzhki.kirniy.dev/" />
-  <meta property="og:title" content="Сделать кружок из видео в Telegram бесплатно | Кружок из видео · VOXO" />
-  <meta property="og:description" content="Готовое видео из галереи, фото или голосовое в кружок за 2–3 секунды. Все 8 колец, эффекты и 3D-персонажи бесплатны. Работает на iPhone, Android и компьютере." />
+  <meta property="og:title" content="Сделать кружок из видео в Telegram бесплатно · бот VOXO" />
+  <meta property="og:description" content="Готовое видео из галереи, фото или голосовое в кружок за 2–3 секунды. Бесплатно, без водяного знака. Работает на iPhone, Android и компьютере." />
   <meta property="og:image" content="https://kruzhki.kirniy.dev/assets/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Кружок из видео · VOXO: бот, который делает кружки для Telegram из готового видео" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Сделать кружок из видео в Telegram бесплатно | VOXO" />
+  <meta name="twitter:title" content="Сделать кружок из видео в Telegram бесплатно · бот VOXO" />
   <meta name="twitter:description" content="Любое видео из галереи, фото или голосовое в кружок за 2–3 секунды. Бесплатно, на iPhone, Android и ПК." />
   <meta name="twitter:image" content="https://kruzhki.kirniy.dev/assets/og-cover.jpg" />
+  <meta name="twitter:image:alt" content="Кружок из видео · VOXO: бот, который делает кружки для Telegram из готового видео" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/sample-duo.jpg" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
 
+  <!-- ld:start -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Кружок из видео · VOXO",
-        "alternateName": "@kruzhochki_tg_bot",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Telegram, iOS, Android, macOS, Windows, Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "RUB"
-        },
-        "url": "https://t.me/kruzhochki_tg_bot?start=site_main",
-        "description": "Бот превращает готовое видео из галереи, фото или голосовое в кружок для Telegram за 2–3 секунды. Все 8 колец, эффекты и 27 3D-персонажей бесплатны. Первый кружок всегда без подписок на каналы."
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kruzhki.kirniy.dev/#org",
+      "name": "VOXO",
+      "url": "https://kruzhki.kirniy.dev/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kruzhki.kirniy.dev/assets/icon-512.png",
+        "width": 512,
+        "height": 512
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Это правда бесплатно? Нужно ли подписываться на каналы?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Да, все 8 колец, эффекты, фильтры и 27 говорящих 3D-персонажей полностью бесплатны. Первый кружок всегда без подписок на каналы, а рассылок в личку бот не делает."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Нужно ли заранее сжимать или обрезать видео с телефона?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Нет. Присылайте видео как есть, в полном качестве — бот сам аккуратно вырежет центр или нужную часть кадра и уберёт чёрные полосы."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Что делать, если видео длиннее 60 секунд?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Telegram ограничивает любой кружок одной минутой. Если ролик длиннее — обрежьте нужный фрагмент прямо при отправке в Telegram или выберите нужный отрезок в боте."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Работает ли бот на iPhone, Android и компьютере?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Да, бот работает в любом Telegram: на iPhone, Android, macOS и Windows. Отдельное приложение устанавливать не нужно."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Как убрать подпись «Переслано от бота» на кружке?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Зажмите готовый кружок, нажмите Переслать, выберите чат или канал, затем нажмите на плашку Переслать сообщение над полем ввода и включите Скрыть имя отправителя."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Что происходит с моими видео? Это безопасно?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Видео обрабатывается автоматически и удаляется сразу после отправки готового кружка — никто его не просматривает и не хранит."
-            }
-          }
-        ]
+      "sameAs": [
+        "https://t.me/kruzhochki_tg_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kruzhki.kirniy.dev/#website",
+      "url": "https://kruzhki.kirniy.dev/",
+      "name": "Кружок из видео · VOXO",
+      "alternateName": [
+        "VOXO Кружки",
+        "@kruzhochki_tg_bot"
+      ],
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://kruzhki.kirniy.dev/#org"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kruzhki.kirniy.dev/#webpage",
+      "url": "https://kruzhki.kirniy.dev/",
+      "name": "Сделать кружок из видео в Telegram бесплатно · бот VOXO",
+      "description": "Бот @kruzhochki_tg_bot делает кружок из готового видео, фото или голосового в Telegram за 2–3 секунды. Бесплатно, без водяного знака, на iPhone, Android и компьютере.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://kruzhki.kirniy.dev/#website"
+      },
+      "about": {
+        "@id": "https://kruzhki.kirniy.dev/#app"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://kruzhki.kirniy.dev/assets/og-cover.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-08"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kruzhki.kirniy.dev/#app",
+      "name": "Кружок из видео · VOXO",
+      "alternateName": [
+        "@kruzhochki_tg_bot",
+        "Бот для кружков в Telegram"
+      ],
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Telegram-бот",
+      "operatingSystem": "Telegram для iOS, Android, Windows, macOS и веб-версия",
+      "inLanguage": "ru",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock",
+        "url": "https://t.me/kruzhochki_tg_bot?start=site_main"
+      },
+      "url": "https://kruzhki.kirniy.dev/",
+      "installUrl": "https://t.me/kruzhochki_tg_bot?start=site_main",
+      "sameAs": [
+        "https://t.me/kruzhochki_tg_bot"
+      ],
+      "image": "https://kruzhki.kirniy.dev/assets/og-cover.jpg",
+      "publisher": {
+        "@id": "https://kruzhki.kirniy.dev/#org"
+      },
+      "description": "Telegram-бот, который превращает готовое видео из галереи, фото или голосовое в кружок (видеосообщение) за 2–3 секунды. Бесплатно, без водяного знака.",
+      "featureList": [
+        "Кружок из готового видео из галереи",
+        "Длинное видео: выбор нужной минуты или серия кружков",
+        "Кадрирование: выбор части кадра внутри круга",
+        "8 стилей кольца по краю кружка: Свет, Линия, Прогресс, Линза, Хром, Шкала, Комета, Двойная",
+        "Свой логотип по центру кружка с настройкой размера, прозрачности и цвета",
+        "Автоматическая музыка для видео и фото без звука",
+        "Кружок из фото, альбома и Live Photo",
+        "Кружок из голосового сообщения",
+        "Работает на iPhone, Android и компьютере"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://kruzhki.kirniy.dev/#howto",
+      "name": "Как сделать кружок из видео в Telegram",
+      "description": "Три шага: открыть бота @kruzhochki_tg_bot, прислать видео, фото или голосовое и получить готовый кружок.",
+      "inLanguage": "ru",
+      "totalTime": "PT1M",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "RUB",
+        "value": "0"
+      },
+      "image": "https://kruzhki.kirniy.dev/assets/og-cover.jpg",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Telegram"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Откройте бота в Telegram",
+          "text": "Нажмите «Открыть бота» и «Запустить». Регистрация не нужна, первый кружок всегда без подписок на каналы.",
+          "url": "https://kruzhki.kirniy.dev/#how-it-works"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Пришлите видео, фото или голосовое",
+          "text": "Загрузите ролик прямо из галереи в полном качестве — сжимать или обрезать его в квадрат заранее не нужно.",
+          "url": "https://kruzhki.kirniy.dev/#how-it-works"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Получите кружок за 2–3 секунды",
+          "text": "Бот сразу пришлёт готовый кружок. Можно переслать его в любой чат или поменять стиль кнопкой «Оформление».",
+          "url": "https://kruzhki.kirniy.dev/#how-it-works"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kruzhki.kirniy.dev/#faq",
+      "inLanguage": "ru",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как сделать кружок из готового видео в Telegram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Откройте @kruzhochki_tg_bot, пришлите видео из галереи, и через 2–3 секунды бот вернёт готовый кружок. Сам Telegram записывает кружки только с камеры, поэтому готовый ролик проще всего отправить через бота, а потом переслать кружок в нужный чат."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Это правда бесплатно? Нужно ли подписываться на каналы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, бот бесплатный: все 8 колец, эффекты, фильтры и 27 говорящих 3D-персонажей открыты, водяного знака на кружке нет. Первый кружок всегда без подписок на каналы, а рекламных рассылок в личку бот не делает."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли заранее сжимать или обрезать видео с телефона?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет, присылайте видео как есть, в полном качестве. Бот сам вырежет центр или выбранную часть кадра и уберёт чёрные полосы, в отличие от старых ботов с лимитом 20 МБ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что делать, если видео длиннее 60 секунд?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Один кружок в Telegram длится не больше минуты, поэтому бот спросит, с какого места начать: с начала, с середины, с последней минуты или с вашего времени. Если нужен весь ролик, выберите «Серией кружков», и видео придёт несколькими кружками подряд."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работает ли бот на iPhone, Android и компьютере?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, бот работает в любом Telegram: на iPhone, Android, macOS и Windows. Отдельное приложение ставить не нужно. На компьютере перетащите файл в чат с @kruzhochki_tg_bot и перешлите готовый кружок со скрытым именем отправителя."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли сделать кружок из фото, голосового или с музыкой?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Фото превращается в кружок с плавным приближением, альбом в слайдшоу, Live Photo в короткий живой кружок, а голосовое в говорящего 3D-персонажа или звуковую волну. Если в видео или фото нет звука, бот сам подберёт музыку: её можно сменить, убрать или заменить своей из mp3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли добавить свой логотип на кружок?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Откройте «Оформление», нажмите «Свой логотип» и пришлите картинку, лучше PNG с прозрачным фоном. Логотип встанет по центру кружка, а размер, прозрачность и цвет настраиваются на превью и сохраняются для следующих кружков."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как убрать подпись «Переслано от бота» на кружке?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Включите «Скрыть имя отправителя» при пересылке. Зажмите готовый кружок, нажмите «Переслать», выберите чат или канал, затем нажмите на плашку «Переслать сообщение» над полем ввода и включите эту настройку. Кнопки бота под кружком тоже исчезнут."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чем бот отличается от записи кружка в самом Telegram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Telegram снимает кружок только с камеры в моменте, а бот делает его из уже готового файла. Подойдёт видео из галереи, смонтированный ролик, запись экрана, фото или голосовое. К кружку можно добавить кольцо по краю, логотип и музыку."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что происходит с моими видео?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Бот обрабатывает файлы автоматически и удаляет их с сервера в течение часа, так написано в его условиях (команда /terms). Это обычный Telegram-бот, поэтому относитесь к нему так же, как к любому другому: не отправляйте то, чем не готовы делиться."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://kruzhki.kirniy.dev/#tour",
+      "name": "Бот для кружков в Telegram: видеотур за 34 секунды",
+      "description": "Как @kruzhochki_tg_bot превращает видео в кружок: отправка файла, кольца по краю, голосовое в 3D-персонажа и пересылка без подписи бота.",
+      "thumbnailUrl": "https://kruzhki.kirniy.dev/assets/cinema3d-poster.jpg",
+      "contentUrl": "https://kruzhki.kirniy.dev/assets/cinema3d-preview.mp4",
+      "uploadDate": "2026-12-07T12:00:00+03:00",
+      "duration": "PT34S",
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://kruzhki.kirniy.dev/#guides",
+      "name": "Инструкции по кружкам в Telegram",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Как сделать кружок из видео на iPhone",
+          "url": "https://kruzhki.kirniy.dev/iphone/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Как сделать кружок из видео на Android",
+          "url": "https://kruzhki.kirniy.dev/android/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Как сделать кружок с компьютера (ПК)",
+          "url": "https://kruzhki.kirniy.dev/kompyuter/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Как сделать кружок, если видео длиннее минуты",
+          "url": "https://kruzhki.kirniy.dev/dlinnoe-video/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Как сделать кружок с музыкой в Telegram",
+          "url": "https://kruzhki.kirniy.dev/s-muzykoj/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Как сделать кружок с логотипом",
+          "url": "https://kruzhki.kirniy.dev/s-logotipom/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Как сделать кружок из видео TikTok или Reels",
+          "url": "https://kruzhki.kirniy.dev/tiktok-reels/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Как сделать кружок из фото или голосового",
+          "url": "https://kruzhki.kirniy.dev/foto-i-golosovoe/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Как сделать кружок из Live Photo",
+          "url": "https://kruzhki.kirniy.dev/live-photo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Как убрать «Переслано от бота» на кружке",
+          "url": "https://kruzhki.kirniy.dev/bez-podpisi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Как сделать кружок из видео для MAX и Telegram",
+          "url": "https://kruzhki.kirniy.dev/max/"
+        }
+      ]
+    }
+  ]
+}
   </script>
+  <!-- ld:end -->
 </head>
 <body>
+  <a class="skip-link" href="#top">К содержанию</a>
   <div class="ambient-wash" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
@@ -122,6 +373,7 @@
         <a href="#voice-studio">3D из ГС</a>
         <a href="#rings">Кольца</a>
         <a href="#faq">Вопросы</a>
+        <a href="#guides">Инструкции</a>
       </nav>
       <a class="nav-link-bot" href="https://t.me/kruzhochki_tg_bot?start=site_main" target="_blank" rel="noopener">
         @kruzhochki_tg_bot
@@ -132,18 +384,24 @@
   <main id="top">
     <section class="hero">
       <div class="bleed hero-head">
+        <p class="hero-eyebrow">Бесплатный бот для кружков в Telegram</p>
         <h1 class="hero-title">Сделай кружок из любого видео</h1>
         <p class="hero-sub">
-          Telegram даёт записывать кружки только с камеры, а бот превращает в кружок любое готовое видео из галереи, фото или голосовое за 2–3 секунды. Полностью бесплатно, на iPhone, Android и компьютере. Первый кружок всегда без подписок на каналы.
+          Telegram даёт записывать кружки только с камеры. Бот превращает в кружок готовое видео из галереи, фото или голосовое за 2–3 секунды, на iPhone, Android и компьютере.
         </p>
         <div class="hero-action">
-          <a class="btn-primary" href="https://t.me/kruzhochki_tg_bot?start=site_main" target="_blank" rel="noopener">
+          <a class="btn-primary" data-hero-cta href="https://t.me/kruzhochki_tg_bot?start=site_main" target="_blank" rel="noopener">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M21.2 4.6L2.9 11.7c-.8.3-.8 1.4 0 1.7l4.6 1.5 1.8 5.5c.2.7 1.1.8 1.6.3l2.6-2.5 4.9 3.6c.7.5 1.6.1 1.8-.7l2.9-15.4c.2-.9-.7-1.6-1.9-1.1zM9.6 14.3l8.1-5.1-6.5 6.4-.3 2.8-1.3-4.1z" fill="currentColor"/>
             </svg>
             <span>Открыть бота в Telegram</span>
           </a>
         </div>
+        <ul class="hero-facts" aria-label="Коротко о боте">
+          <li>Бесплатно</li>
+          <li>Без водяного знака</li>
+          <li>Первый кружок без подписок</li>
+        </ul>
       </div>
 
       <div class="workbench" id="preview" aria-label="Интерактивная примерочная реальных колец бота">
@@ -156,12 +414,15 @@
                   id="previewVideo"
                   src="assets/sample-duo.mp4"
                   poster="assets/sample-duo.jpg"
+                  width="320"
+                  height="320"
+                  aria-label="Пример кружка из видео с вечеринки"
                   autoplay
                   muted
                   loop
                   playsinline
                 ></video>
-                <img id="previewImage" alt="Загруженное фото внутри кружка" draggable="false" hidden />
+                <img id="previewImage" alt="Загруженное фото внутри кружка" width="320" height="320" decoding="async" draggable="false" hidden />
                 <div class="fisheye-overlay" id="fisheyeOverlay" aria-hidden="true"></div>
                 <div class="outro-overlay" id="outroOverlay" aria-hidden="true">
                   <span class="outro-boom-core"></span>
@@ -221,12 +482,12 @@
             <div class="control-block">
               <span class="control-label">Цвет линии</span>
               <div class="swatch-row" role="radiogroup" aria-label="Цвет кольца">
-                <button type="button" class="swatch is-active" data-color="white" title="Белый" style="--sw:#fafafa" role="radio" aria-checked="true"></button>
-                <button type="button" class="swatch" data-color="silver" title="Серебро" style="--sw:#c4c8ce" role="radio" aria-checked="false"></button>
-                <button type="button" class="swatch" data-color="champagne" title="Шампань" style="--sw:#e4d0a6" role="radio" aria-checked="false"></button>
-                <button type="button" class="swatch" data-color="telegram" title="Синий" style="--sw:#2aabee" role="radio" aria-checked="false"></button>
-                <button type="button" class="swatch" data-color="red" title="Красный" style="--sw:#ec2626" role="radio" aria-checked="false"></button>
-                <button type="button" class="swatch" data-color="black" title="Чёрный" style="--sw:#121214" role="radio" aria-checked="false"></button>
+                <button type="button" class="swatch is-active" data-color="white" title="Белый" aria-label="Белый" style="--sw:#fafafa" role="radio" aria-checked="true"></button>
+                <button type="button" class="swatch" data-color="silver" title="Серебро" aria-label="Серебро" style="--sw:#c4c8ce" role="radio" aria-checked="false"></button>
+                <button type="button" class="swatch" data-color="champagne" title="Шампань" aria-label="Шампань" style="--sw:#e4d0a6" role="radio" aria-checked="false"></button>
+                <button type="button" class="swatch" data-color="telegram" title="Синий" aria-label="Синий" style="--sw:#2aabee" role="radio" aria-checked="false"></button>
+                <button type="button" class="swatch" data-color="red" title="Красный" aria-label="Красный" style="--sw:#ec2626" role="radio" aria-checked="false"></button>
+                <button type="button" class="swatch" data-color="black" title="Чёрный" aria-label="Чёрный" style="--sw:#121214" role="radio" aria-checked="false"></button>
               </div>
             </div>
 
@@ -298,8 +559,8 @@
             <span>Одинаково удобно с телефона и в Telegram Desktop</span>
           </div>
           <div class="trust-item">
-            <strong>Приватно</strong>
-            <span>Видео удаляются сразу после отправки кружка</span>
+            <strong>Без регистрации</strong>
+            <span>Не нужны почта, номер телефона или отдельное приложение</span>
           </div>
           <div class="trust-item">
             <strong>Без спама</strong>
@@ -317,7 +578,7 @@
             Реальный интерфейс @kruzhochki_tg_bot внутри iPhone: от отправки видео до 8 колец, 3D-персонажей из голосовых и чистой пересылки без подписи бота.
           </p>
 
-          <div class="cinema-chapters" role="tablist" aria-label="Главы видеотура">
+          <div class="cinema-chapters" role="group" aria-label="Главы видеотура">
             <button type="button" class="chapter-btn is-active" data-seek="0">
               <span class="chapter-time">0:00</span>
               <span class="chapter-label">Видео в полном качестве → кружок за секунду</span>
@@ -356,6 +617,9 @@
             class="cinema-video"
             src="assets/cinema3d-preview.mp4"
             poster="assets/cinema3d-poster.jpg"
+            width="720"
+            height="1280"
+            aria-label="Видеотур по боту: от отправки видео до готового кружка"
             muted
             loop
             playsinline
@@ -369,12 +633,12 @@
       <div class="bleed voice-grid">
         <div class="voice-stage">
           <div class="voice-bubble-demo">
-            <button type="button" class="voice-play-btn" id="animojiTalkBtn" aria-pressed="true" title="Пауза / говорить">❚❚</button>
+            <button type="button" class="voice-play-btn" id="animojiTalkBtn" aria-pressed="true" aria-label="Пауза" title="Пауза / говорить">❚❚</button>
             <div class="voice-wave-bars" id="voiceWaveBars" aria-hidden="true"></div>
             <span class="voice-dur">0:08</span>
           </div>
           <div class="animoji-portal">
-            <canvas id="animojiCanvas" width="320" height="320" aria-label="Живой 3D-персонаж из бота VOXO"></canvas>
+            <canvas id="animojiCanvas" width="320" height="320" role="img" aria-label="Живой 3D-персонаж из бота VOXO"></canvas>
           </div>
           <div class="voice-live-note" id="animojiCaption">Лиса · 3D-персонаж с анимацией губ под речь</div>
         </div>
@@ -469,7 +733,7 @@
         <div class="showcase-strip">
           <article class="showcase-col">
             <div class="demo-portal" data-demo-ring="ambilight">
-              <video src="assets/sample-duo.mp4" poster="assets/sample-duo.jpg" muted loop playsinline preload="none"></video>
+              <video src="assets/sample-duo.mp4" poster="assets/sample-duo.jpg" width="268" height="268" muted loop playsinline preload="none"></video>
               <canvas class="demo-ring-canvas" width="268" height="268" aria-hidden="true"></canvas>
             </div>
             <h3>Свет (Ambilight)</h3>
@@ -480,7 +744,7 @@
 
           <article class="showcase-col">
             <div class="demo-portal" data-demo-ring="chrome">
-              <video src="assets/sample-dance.mp4" poster="assets/sample-dance.jpg" muted loop playsinline preload="none"></video>
+              <video src="assets/sample-dance.mp4" poster="assets/sample-dance.jpg" width="268" height="268" muted loop playsinline preload="none"></video>
               <canvas class="demo-ring-canvas" width="268" height="268" aria-hidden="true"></canvas>
             </div>
             <h3>Хром и Линза</h3>
@@ -491,7 +755,7 @@
 
           <article class="showcase-col">
             <div class="demo-portal" data-demo-ring="ticks">
-              <video src="assets/sample-crowd.mp4" poster="assets/sample-crowd.jpg" muted loop playsinline preload="none"></video>
+              <video src="assets/sample-crowd.mp4" poster="assets/sample-crowd.jpg" width="268" height="268" muted loop playsinline preload="none"></video>
               <canvas class="demo-ring-canvas" width="268" height="268" aria-hidden="true"></canvas>
             </div>
             <h3>Шкала и Комета</h3>
@@ -561,7 +825,7 @@
             <div class="tg-msg-preview">
               <div class="tg-forward-label" id="forwardLabel">Переслано от Кружок из видео · VOXO</div>
               <div class="tg-mini-circle">
-                <video src="assets/sample-duo.mp4" poster="assets/sample-duo.jpg" muted loop playsinline preload="none"></video>
+                <video src="assets/sample-duo.mp4" poster="assets/sample-duo.jpg" width="164" height="164" muted loop playsinline preload="none"></video>
               </div>
               <div class="tg-mini-kb" id="forwardBotKb">
                 <span>↗ Как переслать</span>
@@ -585,44 +849,68 @@
         <div class="faq-head">
           <h2>Частые вопросы</h2>
           <p class="section-desc">
-            Коротко про бесплатный доступ, длину видео, работу с телефона и компьютера и безопасность файлов.
+            Коротко про бесплатный доступ, длинные видео, логотип, музыку и пересылку без подписи бота.
           </p>
         </div>
         <div class="faq-list">
           <details class="faq-item" open>
+            <summary>Как сделать кружок из готового видео в Telegram?</summary>
+            <p>
+              Откройте @kruzhochki_tg_bot, пришлите видео из галереи, и через 2–3 секунды бот вернёт готовый кружок. Сам Telegram записывает кружки только с камеры, поэтому готовый ролик проще всего отправить через бота, а потом переслать кружок в нужный чат.
+            </p>
+          </details>
+          <details class="faq-item">
             <summary>Это правда бесплатно? Нужно ли подписываться на каналы?</summary>
             <p>
-              Да, все 8 колец, эффекты, фильтры и 27 говорящих 3D-персонажей полностью бесплатны. Первый кружок всегда без подписок на каналы, а рекламных рассылок в личку бот не делает.
+              Да, бот бесплатный: все 8 колец, эффекты, фильтры и 27 говорящих 3D-персонажей открыты, водяного знака на кружке нет. Первый кружок всегда без подписок на каналы, а рекламных рассылок в личку бот не делает.
             </p>
           </details>
           <details class="faq-item">
             <summary>Нужно ли заранее сжимать или обрезать видео с телефона?</summary>
             <p>
-              Нет. В отличие от старых ботов с лимитом 20 МБ, сюда можно скидывать видео как есть в полном качестве — бот сам аккуратно вырежет центр (или выбранную часть кадра) и уберёт чёрные полосы.
+              Нет, присылайте видео как есть, в полном качестве. Бот сам вырежет центр или выбранную часть кадра и уберёт чёрные полосы, в отличие от старых ботов с лимитом 20 МБ.
             </p>
           </details>
           <details class="faq-item">
             <summary>Что делать, если видео длиннее 60 секунд?</summary>
             <p>
-              Telegram ограничивает любой кружок одной минутой. Если ролик длиннее, просто обрежьте нужный фрагмент прямо при отправке в Telegram — или выберите нужную секунду старта в боте.
+              Один кружок в Telegram длится не больше минуты, поэтому бот спросит, с какого места начать: с начала, с середины, с последней минуты или с вашего времени. Если нужен весь ролик, выберите «Серией кружков», и видео придёт несколькими кружками подряд.
             </p>
           </details>
           <details class="faq-item">
             <summary>Работает ли бот на iPhone, Android и компьютере?</summary>
             <p>
-              Да, в любом Telegram: на iPhone, Android, macOS и Windows. Отдельное приложение ставить не нужно — перетащите файл в чат с @kruzhochki_tg_bot на ПК и перешлите готовый кружок со скрытым именем отправителя.
+              Да, бот работает в любом Telegram: на iPhone, Android, macOS и Windows. Отдельное приложение ставить не нужно. На компьютере перетащите файл в чат с @kruzhochki_tg_bot и перешлите готовый кружок со скрытым именем отправителя.
             </p>
           </details>
           <details class="faq-item">
             <summary>Можно ли сделать кружок из фото, голосового или с музыкой?</summary>
             <p>
-              Да. Одно фото превращается в кружок с плавным приближением, альбом фото — в слайдшоу, голосовое — в говорящего 3D-персонажа или звуковую волну, а к любому кружку можно подставить свою музыку из mp3 или голосового.
+              Да. Фото превращается в кружок с плавным приближением, альбом в слайдшоу, Live Photo в короткий живой кружок, а голосовое в говорящего 3D-персонажа или звуковую волну. Если в видео или фото нет звука, бот сам подберёт музыку: её можно сменить, убрать или заменить своей из mp3.
             </p>
           </details>
           <details class="faq-item">
-            <summary>Что происходит с моими видео? Это безопасно?</summary>
+            <summary>Можно ли добавить свой логотип на кружок?</summary>
             <p>
-              Видео обрабатывается автоматически и удаляется сразу после отправки готового кружка — никто его не просматривает и не хранит.
+              Да. Откройте «Оформление», нажмите «Свой логотип» и пришлите картинку, лучше PNG с прозрачным фоном. Логотип встанет по центру кружка, а размер, прозрачность и цвет настраиваются на превью и сохраняются для следующих кружков.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Как убрать подпись «Переслано от бота» на кружке?</summary>
+            <p>
+              Включите «Скрыть имя отправителя» при пересылке. Зажмите готовый кружок, нажмите «Переслать», выберите чат или канал, затем нажмите на плашку «Переслать сообщение» над полем ввода и включите эту настройку. Кнопки бота под кружком тоже исчезнут.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Чем бот отличается от записи кружка в самом Telegram?</summary>
+            <p>
+              Telegram снимает кружок только с камеры в моменте, а бот делает его из уже готового файла. Подойдёт видео из галереи, смонтированный ролик, запись экрана, фото или голосовое. К кружку можно добавить кольцо по краю, логотип и музыку.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Что происходит с моими видео?</summary>
+            <p>
+              Бот обрабатывает файлы автоматически и удаляет их с сервера в течение часа, так написано в его условиях (команда /terms). Это обычный Telegram-бот, поэтому относитесь к нему так же, как к любому другому: не отправляйте то, чем не готовы делиться.
             </p>
           </details>
         </div>
@@ -634,7 +922,7 @@
         <div class="section-head">
           <h2>Пошаговые инструкции для любой задачи</h2>
           <p class="section-desc">
-            Подробные короткие гайды для телефона, компьютера, длинных видео, музыки и чистой пересылки без подписи бота.
+            Короткие гайды для телефона, компьютера, длинных видео, музыки, логотипа и пересылки без подписи бота.
           </p>
         </div>
 
@@ -653,11 +941,11 @@
           </a>
           <a class="guide-link-card" href="dlinnoe-video/">
             <strong>Если видео длиннее 60 секунд</strong>
-            <span>Как обойти лимит минуты и красиво обрезать нужный фрагмент</span>
+            <span>Как выбрать нужную минуту или получить ролик серией кружков</span>
           </a>
           <a class="guide-link-card" href="s-muzykoj/">
             <strong>Кружок с музыкой или песней</strong>
-            <span>Как сохранить звук видео или наложить свой трек из mp3 / ГС</span>
+            <span>Как сохранить звук видео, наложить свой трек или взять музыку от бота</span>
           </a>
           <a class="guide-link-card" href="bez-podpisi/">
             <strong>Убрать «Переслано от бота»</strong>
@@ -670,6 +958,18 @@
           <a class="guide-link-card" href="max/">
             <strong>Кружки в мессенджере MAX</strong>
             <span>Как подготовить круглое видео для MAX и Telegram за 2–3 секунды</span>
+          </a>
+          <a class="guide-link-card" href="tiktok-reels/">
+            <strong>Кружок из TikTok, Reels и Shorts</strong>
+            <span>Как превратить сохранённый вертикальный ролик в кружок</span>
+          </a>
+          <a class="guide-link-card" href="s-logotipom/">
+            <strong>Кружок с логотипом</strong>
+            <span>Как поставить свой логотип в центр кружка и настроить его</span>
+          </a>
+          <a class="guide-link-card" href="live-photo/">
+            <strong>Кружок из Live Photo</strong>
+            <span>Как сделать живой кружок из Live Photo с iPhone или Android</span>
           </a>
         </div>
       </div>
@@ -690,9 +990,25 @@
 
   <footer class="site-footer">
     <div class="bleed footer-inner">
-      <span class="footer-brand">Кружок из видео · VOXO</span>
+      <div class="footer-col">
+        <span class="footer-brand">Кружок из видео · VOXO</span>
+        <p class="footer-note">Бесплатный Telegram-бот @kruzhochki_tg_bot: кружок из готового видео, фото или голосового.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Инструкции">
+        <a href="iphone/">Кружок на iPhone</a>
+        <a href="android/">Кружок на Android</a>
+        <a href="kompyuter/">Кружок с компьютера</a>
+        <a href="dlinnoe-video/">Длинное видео</a>
+        <a href="s-muzykoj/">Кружок с музыкой</a>
+        <a href="s-logotipom/">Кружок с логотипом</a>
+        <a href="tiktok-reels/">Из TikTok и Reels</a>
+        <a href="foto-i-golosovoe/">Из фото и голосового</a>
+        <a href="live-photo/">Из Live Photo</a>
+        <a href="bez-podpisi/">Без подписи бота</a>
+        <a href="max/">Кружки для MAX</a>
+      </nav>
       <div class="footer-links">
-        <a href="https://t.me/kruzhochki_tg_bot?start=site_footer" target="_blank" rel="noopener">Бот кружков</a>
+        <a href="https://t.me/kruzhochki_tg_bot?start=site_footer" target="_blank" rel="noopener">Бот кружков в Telegram</a>
         <a href="https://t.me/setka_emoji_bot?start=site_footer" target="_blank" rel="noopener">Сетка · эмодзи для постов</a>
       </div>
     </div>
@@ -704,6 +1020,7 @@
     </a>
   </div>
 
+  <script src="site.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

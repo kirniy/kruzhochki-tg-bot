@@ -11,13 +11,21 @@
   updateHeader();
 
   if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    const wash = document.querySelector(".ambient-wash");
+    let washQueued = false;
+    let washX = 0;
+    let washY = 0;
     window.addEventListener(
       "pointermove",
       (e) => {
-        const rx = (e.clientX / window.innerWidth - 0.5) * 24;
-        const ry = (e.clientY / window.innerHeight - 0.5) * 14;
-        document.documentElement.style.setProperty("--wash-x", `${rx.toFixed(1)}px`);
-        document.documentElement.style.setProperty("--wash-y", `${ry.toFixed(1)}px`);
+        washX = (e.clientX / window.innerWidth - 0.5) * 24;
+        washY = (e.clientY / window.innerHeight - 0.5) * 14;
+        if (washQueued || !wash) return;
+        washQueued = true;
+        requestAnimationFrame(() => {
+          washQueued = false;
+          wash.style.transform = `translate3d(${washX.toFixed(1)}px, ${washY.toFixed(1)}px, 0)`;
+        });
       },
       { passive: true }
     );
@@ -423,6 +431,18 @@
     ambiBins: null,
   }));
 
+  // Visibility gates: canvases off screen are not redrawn, and nothing runs in a hidden tab.
+  const onScreen = new WeakMap();
+  const isOnScreen = (el) => !el || onScreen.get(el) !== false;
+  if ("IntersectionObserver" in window) {
+    const visObs = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => onScreen.set(entry.target, entry.isIntersecting)),
+      { rootMargin: "120px 0px" }
+    );
+    if (ringCanvas) visObs.observe(ringCanvas);
+    demoPortals.forEach((d) => d.canvas && visObs.observe(d.canvas));
+  }
+
   let fallbackStart = performance.now() - 2800;
   const FALLBACK_LOOP = 7000;
 
@@ -445,21 +465,22 @@
       circleTimer.textContent = `0:${String(seconds).padStart(2, "0")}`;
     }
 
+    const mainVisible = isOnScreen(ringCanvas);
     const shouldSampleAmbi = now - lastAmbiSample > 90;
     if (shouldSampleAmbi) {
       lastAmbiSample = now;
       const srcEl = previewVideo.hidden ? previewImage : previewVideo;
-      if (activeRing === "ambilight") {
+      if (activeRing === "ambilight" && mainVisible) {
         mainAmbiBins = sampleBorderColors(srcEl, mainAmbiBins);
       }
       demoPortals.forEach((d) => {
-        if (d.style === "ambilight" && d.video) {
+        if (d.style === "ambilight" && d.video && isOnScreen(d.canvas)) {
           d.ambiBins = sampleBorderColors(d.video, d.ambiBins);
         }
       });
     }
 
-    if (ringCtx && ringCanvas) {
+    if (ringCtx && ringCanvas && mainVisible) {
       drawBotRing(
         ringCtx,
         ringCanvas.width,
@@ -471,7 +492,7 @@
     }
 
     demoPortals.forEach((d) => {
-      if (!d.ctx || !d.canvas) return;
+      if (!d.ctx || !d.canvas || !isOnScreen(d.canvas)) return;
       let dp = 0.55;
       if (d.video && d.video.duration && Number.isFinite(d.video.duration)) {
         dp = (d.video.currentTime % d.video.duration) / d.video.duration;
@@ -481,10 +502,13 @@
       drawBotRing(d.ctx, d.canvas.width, d.style, RING_COLORS.white, dp, d.ambiBins);
     });
 
-    if (!prefersReducedMotion) {
+    if (!prefersReducedMotion && !document.hidden) {
       requestAnimationFrame(renderFrame);
     }
   };
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !prefersReducedMotion) requestAnimationFrame(renderFrame);
+  });
 
   if (prefersReducedMotion) {
     renderFrame(performance.now());
@@ -878,21 +902,23 @@
     const VISEMES = ["REST", "AA", "EE", "OH", "OO"];
     const spriteMap = {};
 
-    ["fox", "cat"].forEach((slug) => {
+    // ~120 KB per sprite: load a character only when it is about to be seen
+    const loadChar = (slug) => {
+      if (spriteMap[slug]) return;
       spriteMap[slug] = {};
       [...VISEMES.map((v) => `${v}_open`), "REST_closed"].forEach((name) => {
         const im = new Image();
+        im.decoding = "async";
         im.src = `assets/animoji/${slug}/${name}.webp`;
         spriteMap[slug][name] = im;
       });
-    });
+    };
 
     const barEls = [];
     if (voiceWaveBars) {
       for (let i = 0; i < 20; i++) {
         const b = document.createElement("div");
         b.className = "voice-wave-bar";
-        b.style.height = "10px";
         voiceWaveBars.appendChild(b);
         barEls.push(b);
       }
@@ -901,6 +927,7 @@
     charBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         currentChar = btn.dataset.char || "fox";
+        loadChar(currentChar);
         charBtns.forEach((b) => {
           const on = b === btn;
           b.classList.toggle("is-active", on);
@@ -915,6 +942,7 @@
         isTalking = !isTalking;
         animojiTalkBtn.setAttribute("aria-pressed", isTalking ? "true" : "false");
         animojiTalkBtn.textContent = isTalking ? "❚❚" : "▶";
+        animojiTalkBtn.setAttribute("aria-label", isTalking ? "Пауза" : "Воспроизвести");
       });
     }
 
@@ -973,13 +1001,46 @@
       aCtx.restore();
 
       barEls.forEach((el, idx) => {
-        const h = isTalking ? 6 + Math.round(Math.abs(Math.sin(t * 7 + idx * 0.65)) * 16) : 6 + (idx % 3) * 3;
-        el.style.height = `${h}px`;
+        const h = isTalking ? 6 + Math.abs(Math.sin(t * 7 + idx * 0.65)) * 16 : 6 + (idx % 3) * 3;
+        el.style.transform = `scaleY(${(h / 22).toFixed(3)})`;
       });
 
-      if (!prefersReducedMotion) requestAnimationFrame(drawAnimojiLoop);
+      if (animojiVisible && !prefersReducedMotion && !document.hidden) {
+        requestAnimationFrame(drawAnimojiLoop);
+      } else {
+        animojiRunning = false;
+      }
     };
-    requestAnimationFrame(drawAnimojiLoop);
+
+    let animojiVisible = false;
+    let animojiRunning = false;
+    const startAnimoji = () => {
+      loadChar(currentChar);
+      if (animojiRunning) return;
+      animojiRunning = true;
+      requestAnimationFrame(drawAnimojiLoop);
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          animojiVisible = entries.some((entry) => entry.isIntersecting);
+          if (animojiVisible) startAnimoji();
+        },
+        { rootMargin: "300px 0px" }
+      ).observe(animojiCanvas);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && animojiVisible) startAnimoji();
+      });
+    } else {
+      animojiVisible = true;
+      startAnimoji();
+    }
+    // Reduced motion: one still frame once the first sprite has decoded
+    if (prefersReducedMotion) {
+      loadChar(currentChar);
+      const still = spriteMap[currentChar] && spriteMap[currentChar].REST_open;
+      if (still) still.addEventListener("load", () => requestAnimationFrame(drawAnimojiLoop), { once: true });
+    }
   }
 
   applyTransform();

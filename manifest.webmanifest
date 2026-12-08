@@ -5,12 +5,13 @@
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f6f9fc",
-  "theme_color": "#060a12",
+  "theme_color": "#f6f9fc",
   "icons": [
     {
       "src": "assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "lang": "ru"
 }
