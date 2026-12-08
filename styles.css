@@ -3097,3 +3097,13 @@ h3 {
   from { opacity: 0.35; }
   to { opacity: 1; }
 }
+
+/* Controls stay beside the chat while it scrolls on wide screens */
+@media (min-width: 961px) {
+  .workbench-controls {
+    align-self: start;
+    position: sticky;
+    top: 88px;
+    justify-content: flex-start;
+  }
+}

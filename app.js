@@ -507,7 +507,15 @@
     const cx = rect.left + base / 2;
     const cy = rect.top + base / 2;
     const toX = chatRect.left + chatRect.width / 2;
-    const toY = Math.max(chatRect.top + half, Math.min(chatRect.bottom - half, cy));
+    // Keep the enlarged note inside the chat and clear of the sticky header and the mobile CTA bar
+    const header = document.querySelector(".site-header");
+    const cta = document.querySelector(".mobile-sticky-cta.is-visible");
+    const viewTop = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + 10;
+    const ctaTop = cta && cta.getBoundingClientRect().height ? cta.getBoundingClientRect().top : window.innerHeight;
+    const viewBottom = Math.min(window.innerHeight, ctaTop) - 10;
+    const minY = Math.max(chatRect.top, viewTop) + half;
+    const maxY = Math.min(chatRect.bottom, viewBottom) - half;
+    const toY = minY <= maxY ? Math.max(minY, Math.min(maxY, cy)) : (viewTop + viewBottom) / 2;
     expanded = note;
     note.el.style.setProperty("--note-scale", scale.toFixed(4));
     note.el.style.transform = `translate3d(${(toX - cx).toFixed(1)}px, ${(toY - cy).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
@@ -680,7 +688,11 @@
     // The page ships with the circles baked in at build time; the manifest wins if it has changed since.
     const refreshFromManifest = () => {
       fetch(`${CIRCLES_DIR}circles.json`, { cache: "no-cache" })
-        .then((r) => (r.ok ? r.json() : null))
+        .then((r) => {
+          // Manifest removed: go back to the bundled samples instead of pointing at missing files
+          if (r.status === 404) return FALLBACK_CIRCLES;
+          return r.ok ? r.json() : null;
+        })
         .then((raw) => {
           const list = normalizeCircles(raw);
           if (!list.length) return;
@@ -712,7 +724,17 @@
     if (document.hidden && expanded) collapse(expanded);
     else if (!document.hidden) notes.forEach(playMuted);
   });
-  window.addEventListener("resize", () => expanded && collapse(expanded), { passive: true });
+  // Mobile browsers fire resize when the address bar slides away; only a width change matters
+  let lastViewportWidth = window.innerWidth;
+  window.addEventListener(
+    "resize",
+    () => {
+      if (window.innerWidth === lastViewportWidth) return;
+      lastViewportWidth = window.innerWidth;
+      if (expanded) collapse(expanded);
+    },
+    { passive: true }
+  );
 
   zoomRange.addEventListener("input", () => {
     const pct = Number(zoomRange.value);
