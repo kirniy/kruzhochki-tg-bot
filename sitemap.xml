@@ -2,73 +2,97 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kruzhki.kirniy.dev/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/iphone/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/android/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/kompyuter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/dlinnoe-video/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/s-muzykoj/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/s-logotipom/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/tiktok-reels/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/foto-i-golosovoe/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/live-photo/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/bez-podpisi/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kruzhki.kirniy.dev/max/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kruzhki.kirniy.dev/konverter/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kruzhki.kirniy.dev/bez-bota/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kruzhki.kirniy.dev/videosoobshchenie/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kruzhki.kirniy.dev/s-youtube/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

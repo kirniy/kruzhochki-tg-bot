@@ -21,9 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://kruzhki.kirniy.dev/"
 BOT_URL = "https://t.me/kruzhochki_tg_bot"
 BRAND = "Кружок из видео · VOXO"
-UPDATED = "2026-12-08"
-UPDATED_HUMAN = "8 декабря 2026"
-NEW_TODAY = {"tiktok-reels", "s-logotipom", "live-photo"}
+UPDATED = "2026-12-12"
+UPDATED_HUMAN = "12 декабря 2026"
+PUBLISHED_0812 = {s: "2026-12-08" for s in ("tiktok-reels", "s-logotipom", "live-photo")}
+NEW_TODAY = {"konverter", "bez-bota", "videosoobshchenie", "s-youtube"}
 OG_IMAGE = SITE + "assets/og-cover.jpg"
 OG_ALT = "Кружок из видео · VOXO: бот, который делает кружки для Telegram из готового видео"
 
@@ -119,7 +120,7 @@ def guide_page(g):
             "about": {"@id": SITE + "#app"},
             "breadcrumb": {"@id": url + "#breadcrumb"},
             "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE, "width": 1200, "height": 630},
-            "datePublished": UPDATED if g["slug"] in NEW_TODAY else "2026-12-07",
+            "datePublished": UPDATED if g["slug"] in NEW_TODAY else PUBLISHED_0812.get(g["slug"], "2026-12-07"),
             "dateModified": UPDATED,
         },
         {

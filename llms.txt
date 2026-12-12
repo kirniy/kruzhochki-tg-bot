@@ -5,7 +5,7 @@
 Бот: https://t.me/kruzhochki_tg_bot
 Сайт: https://kruzhki.kirniy.dev/
 Язык: русский. Аудитория: пользователи Telegram в России и русскоязычных странах.
-Обновлено: 2026-12-08
+Обновлено: 2026-12-12
 
 ## Главное
 
@@ -34,6 +34,10 @@
 - [Как сделать кружок из Live Photo](https://kruzhki.kirniy.dev/live-photo/): Живое фото с iPhone или Android в короткий кружок
 - [Как убрать «Переслано от бота» на кружке](https://kruzhki.kirniy.dev/bez-podpisi/): Переслать кружок так, чтобы он выглядел как снятый на камеру
 - [Как сделать кружок из видео для MAX и Telegram](https://kruzhki.kirniy.dev/max/): Круглое видео для MAX и Telegram за 2–3 секунды
+- [Конвертер видео в кружок онлайн](https://kruzhki.kirniy.dev/konverter/): Перевести любое видео в кружок онлайн, без установки
+- [Можно ли сделать кружок из видео без бота](https://kruzhki.kirniy.dev/bez-bota/): Почему Telegram не делает кружок из галереи и что с этим делать
+- [Как сделать видеосообщение из готового видео](https://kruzhki.kirniy.dev/videosoobshchenie/): Круглое видеосообщение Telegram из ролика из галереи
+- [Как сделать кружок из видео с YouTube](https://kruzhki.kirniy.dev/s-youtube/): Ссылка на ролик, нужный момент и готовый кружок
 
 ## Дополнительно
 
